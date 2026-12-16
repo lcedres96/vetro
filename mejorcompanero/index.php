@@ -19,7 +19,7 @@ function e($s) { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
 <meta property="og:url" content="https://vetro.ar/mejorcompanero/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2303031A'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23C9CCE8' stroke-width='1.4'/%3E%3Cellipse cx='16' cy='16' rx='4.5' ry='10' fill='none' stroke='%23C9CCE8' stroke-width='1.2'/%3E%3Cpath d='M6 16h20M7.5 11h17M7.5 21h17' stroke='%23C9CCE8' stroke-width='1.2'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="fuentes.css?v=1">
-<link rel="stylesheet" href="estilo.css?v=1">
+<link rel="stylesheet" href="estilo.css?v=2">
 </head>
 <body>
 <script>document.documentElement.classList.add("anim");</script>
@@ -41,8 +41,8 @@ function e($s) { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
           <span>La votación está cerrada</span>
           <span class="muted">¡Gracias a todos por participar!</span>
         <?php else: ?>
-          <span>Elegí a quien más te acompañó este año</span>
-          <span class="muted">Un voto por persona</span>
+          <span>Elegí al mejor compañero de trabajo del año</span>
+          <span class="muted">No es tu mejor amigo · Un voto por persona</span>
         <?php endif; ?>
       </div>
       <?php if (!$cerrada): ?>
@@ -72,6 +72,7 @@ function e($s) { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
         <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
         <p class="label">Tu voto</p>
         <h2 class="title" id="t-votar">¿Quién es tu mejor compañero?</h2>
+        <p class="note"><strong>Ojo: mejor compañero no es mejor amigo.</strong> Votá a quien más ayudó, colaboró y sumó al equipo en el trabajo de todos los días, aunque no sea con quien tenés más onda.</p>
 
         <div class="step">
           <label class="step-n" for="votante">1 · ¿Quién sos?</label>
