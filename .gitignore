@@ -3,3 +3,6 @@
 
 # Videos servidos desde Cloudinary (res.cloudinary.com/tjba2dzw)
 assets/video/
+
+# Votos de /mejorcompanero si el hosting los guarda dentro de la carpeta
+mejorcompanero/datos/
