@@ -19,7 +19,7 @@ function e($s) { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
 <meta property="og:url" content="https://vetro.ar/mejorcompanero/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2303031A'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23C9CCE8' stroke-width='1.4'/%3E%3Cellipse cx='16' cy='16' rx='4.5' ry='10' fill='none' stroke='%23C9CCE8' stroke-width='1.2'/%3E%3Cpath d='M6 16h20M7.5 11h17M7.5 21h17' stroke='%23C9CCE8' stroke-width='1.2'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="fuentes.css?v=1">
-<link rel="stylesheet" href="estilo.css?v=2">
+<link rel="stylesheet" href="estilo.css?v=3">
 </head>
 <body>
 <script>document.documentElement.classList.add("anim");</script>
@@ -32,7 +32,7 @@ function e($s) { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
       <span class="c tl frame-c" style="--d:.15s"></span><span class="c tr frame-c" style="--d:.25s"></span>
       <span class="c bl frame-c" style="--d:.35s"></span><span class="c br frame-c" style="--d:.45s"></span>
       <img class="logo in" style="--d:.2s" src="logo.webp" alt="MP Consultora Automotriz" width="855" height="194">
-      <p class="label in" style="--d:.4s">Votación de fin de año</p>
+      <p class="label in" style="--d:.4s">Elección del año</p>
       <h1 class="title in" style="--d:.7s">Mejor compañero</h1>
       <span class="num year" aria-hidden="true"><span class="gl">2026</span><span class="fc">2026</span></span>
       <span class="rule in" style="--d:1.4s"></span>
@@ -41,18 +41,18 @@ function e($s) { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
           <span>La votación está cerrada</span>
           <span class="muted">¡Gracias a todos por participar!</span>
         <?php else: ?>
-          <span>Elegí al mejor compañero de trabajo del año</span>
-          <span class="muted">No es tu mejor amigo · Un voto por persona</span>
+          <span>Reconocé a quien hace la diferencia en nuestro equipo</span>
+          <span class="muted">Un voto por persona</span>
         <?php endif; ?>
       </div>
       <?php if (!$cerrada): ?>
       <div class="actions in" style="--d:1.7s">
-        <a class="btn shine" href="#votar">Votar</a>
+        <a class="btn shine" href="#concepto">Votar</a>
       </div>
       <?php endif; ?>
     </div>
     <?php if (!$cerrada): ?>
-    <a class="scroll-cue in" style="--d:2s" href="#votar"><span>Deslizá</span><i></i></a>
+    <a class="scroll-cue in" style="--d:2s" href="#concepto"><span>Deslizá</span><i></i></a>
     <?php endif; ?>
   </header>
 
@@ -67,12 +67,31 @@ function e($s) { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
       </div>
     </section>
     <?php else: ?>
+    <section class="section concept" id="concepto" aria-labelledby="t-concepto">
+      <p class="label">Antes de votar</p>
+      <h2 class="title" id="t-concepto">Elección del mejor compañero del año</h2>
+      <p class="lead">Te invitamos a votar de manera consciente, objetiva y responsable, dejando de lado las amistades, las afinidades personales y los vínculos de mayor cercanía.</p>
+      <span class="rule"></span>
+      <p>Al momento de elegir, te pedimos que tengas en cuenta aquellas actitudes y valores que reflejan el verdadero compañerismo:</p>
+      <ul class="values">
+        <li>La solidaridad</li>
+        <li>La empatía</li>
+        <li>El respeto</li>
+        <li>La generosidad</li>
+        <li>La buena predisposición</li>
+        <li>La colaboración</li>
+        <li>La capacidad de trabajar en equipo</li>
+      </ul>
+      <p>Recordá que el mejor compañero no es necesariamente aquel con quien mejor te llevás, sino quien, a través de sus acciones cotidianas, contribuye al bienestar de todos y a la construcción de un buen ambiente laboral.</p>
+      <p class="closing">Tu voto es una oportunidad para reconocer a quien hace la diferencia en nuestro equipo.</p>
+      <a class="btn shine" href="#votar">Ir a votar</a>
+    </section>
+
     <section class="section" id="votar" aria-labelledby="t-votar">
       <form class="box frame reveal" id="form" novalidate>
         <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
         <p class="label">Tu voto</p>
-        <h2 class="title" id="t-votar">¿Quién es tu mejor compañero?</h2>
-        <p class="note"><strong>Ojo: mejor compañero no es mejor amigo.</strong> Votá a quien más ayudó, colaboró y sumó al equipo en el trabajo de todos los días, aunque no sea con quien tenés más onda.</p>
+        <h2 class="title" id="t-votar">¿Quién es el mejor compañero del año?</h2>
 
         <div class="step">
           <label class="step-n" for="votante">1 · ¿Quién sos?</label>
