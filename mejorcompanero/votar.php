@@ -35,8 +35,8 @@ if (!empty($datos['website'])) {
     responder(200, true, '¡Gracias por votar!');
 }
 
-$votante = isset($datos['votante']) ? trim((string) $datos['votante']) : '';
-$elegido = isset($datos['elegido']) ? trim((string) $datos['elegido']) : '';
+$votante = isset($datos['votante']) ? mc_nombre(trim((string) $datos['votante'])) : '';
+$elegido = isset($datos['elegido']) ? mc_nombre(trim((string) $datos['elegido'])) : '';
 
 if (!in_array($votante, MC_CANDIDATOS, true)) {
     responder(400, false, 'Elegí tu nombre de la lista.');
@@ -64,7 +64,7 @@ foreach (explode("\n", $contenido) as $linea) {
         continue;
     }
     $v = json_decode($linea, true);
-    if (is_array($v) && isset($v['votante']) && $v['votante'] === $votante) {
+    if (is_array($v) && isset($v['votante']) && mc_nombre($v['votante']) === $votante) {
         flock($fp, LOCK_UN);
         fclose($fp);
         responder(409, false, 'Ya hay un voto registrado a nombre de ' . $votante . '. Si no fuiste vos, avisá a los organizadores.');

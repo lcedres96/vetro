@@ -25,7 +25,7 @@ const MC_CANDIDATOS = [
     'Lautaro Cedres',
     'Lautaro Macarrone',
     'Lucia Gorbalan',
-    'Mairena Caputo',
+    'Maitena Caputo',
     'Manuel Arinci',
     'Maria Mollanaro',
     'Mariano Rios',
@@ -38,6 +38,16 @@ const MC_CANDIDATOS = [
     'Santiago Macarrone',
     'Soledad Bonnano',
 ];
+
+// Nombres corregidos con la votación ya abierta (anterior => actual): los votos guardados con el anterior siguen contando.
+const MC_CORREGIDOS = [
+    'Mairena Caputo' => 'Maitena Caputo',
+];
+
+function mc_nombre($n)
+{
+    return isset(MC_CORREGIDOS[$n]) ? MC_CORREGIDOS[$n] : $n;
+}
 
 // Cierre de la votación (hora de Argentina), p. ej. '2026-12-23 18:00'. null = abierta hasta que se cambie.
 const MC_CIERRE = null;
@@ -92,6 +102,8 @@ function mc_leer_votos()
         }
         $v = json_decode($linea, true);
         if (is_array($v) && isset($v['votante'], $v['elegido'])) {
+            $v['votante'] = mc_nombre($v['votante']);
+            $v['elegido'] = mc_nombre($v['elegido']);
             $votos[] = $v;
         }
     }
