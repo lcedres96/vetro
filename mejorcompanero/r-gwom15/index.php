@@ -1,7 +1,8 @@
 <?php
 /**
  * Resultados de "Mejor compañero 2026". Sin contraseña: la protege solo lo difícil de adivinar de esta dirección.
- * ?csv=1 descarga todos los votos para abrir en Excel.
+ * Muestra solo totales: a propósito, no dice quién votó a quién.
+ * ?csv=1 descarga el ranking (también solo totales) para abrir en Excel.
  */
 require dirname(__DIR__) . '/config.php';
 header('X-Robots-Tag: noindex, nofollow');
@@ -9,30 +10,12 @@ header('Cache-Control: no-store');
 
 $votos = mc_leer_votos();
 
-if (isset($_GET['csv'])) {
-    header('Content-Type: text/csv; charset=utf-8');
-    header('Content-Disposition: attachment; filename="mejor-companero-2026-votos.csv"');
-    $out = fopen('php://output', 'w');
-    fwrite($out, "\xEF\xBB\xBF"); // BOM para que Excel lea bien los acentos
-    fputcsv($out, ['Fecha', 'Votante', 'Votó a', 'Dispositivo'], ';', '"', '\\');
-    foreach ($votos as $v) {
-        fputcsv($out, [$v['fecha'], $v['votante'], $v['elegido'], isset($v['dispositivo']) ? $v['dispositivo'] : ''], ';', '"', '\\');
-    }
-    fclose($out);
-    exit;
-}
-
 function e($s) { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
 
 $conteo = array_fill_keys(MC_CANDIDATOS, 0);
-$porDispositivo = [];
 foreach ($votos as $v) {
     if (isset($conteo[$v['elegido']])) {
         $conteo[$v['elegido']]++;
-    }
-    $d = isset($v['dispositivo']) ? $v['dispositivo'] : '';
-    if ($d !== '') {
-        $porDispositivo[$d] = isset($porDispositivo[$d]) ? $porDispositivo[$d] + 1 : 1;
     }
 }
 // Orden: más votos primero; a igualdad, alfabético.
@@ -48,6 +31,20 @@ $max = $total ? $conteo[$nombres[0]] : 0;
 $lideres = $max > 0 ? array_values(array_filter($nombres, function ($n) use ($conteo, $max) { return $conteo[$n] === $max; })) : [];
 $faltan = count(MC_CANDIDATOS) - count(array_unique(array_column($votos, 'votante')));
 $cerrada = mc_esta_cerrada();
+
+if (isset($_GET['csv'])) {
+    header('Content-Type: text/csv; charset=utf-8');
+    header('Content-Disposition: attachment; filename="mejor-companero-2026-ranking.csv"');
+    $out = fopen('php://output', 'w');
+    fwrite($out, "\xEF\xBB\xBF"); // BOM para que Excel lea bien los acentos
+    fputcsv($out, ['Nombre', 'Votos'], ';', '"', '\\');
+    foreach ($nombres as $n) {
+        fputcsv($out, [$n, $conteo[$n]], ';', '"', '\\');
+    }
+    fclose($out);
+    exit;
+}
+
 $sinDatos = mc_carpeta_datos() === null;
 ?><!doctype html>
 <html lang="es">
@@ -120,40 +117,14 @@ $sinDatos = mc_carpeta_datos() === null;
           </li>
           <?php endforeach; ?>
         </ol>
+        <div class="actions">
+          <a class="btn ghost" href="?">Actualizar</a>
+          <a class="btn ghost" href="?csv=1">Descargar ranking (Excel)</a>
+        </div>
+        <p class="small">Acá se ven solo los totales, no quién votó a quién.</p>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="t-votos">
-      <p class="label" id="t-votos">Quién votó</p>
-      <div class="box frame">
-        <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
-        <?php if (!$votos): ?>
-          <p>Todavía no votó nadie.</p>
-        <?php else: ?>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Fecha</th><th>Votante</th><th>Votó a</th></tr></thead>
-            <tbody>
-              <?php foreach (array_reverse($votos) as $v):
-                $d = isset($v['dispositivo']) ? $v['dispositivo'] : '';
-                $rep = $d !== '' && $porDispositivo[$d] > 1; ?>
-              <tr>
-                <td class="t"><?= e(date('d/m H:i', strtotime($v['fecha']))) ?></td>
-                <td><?= e($v['votante']) ?><?php if ($rep): ?><br><span class="dupe">mismo dispositivo que <?= $porDispositivo[$d] - 1 ?> voto<?= $porDispositivo[$d] > 2 ? 's' : '' ?> más</span><?php endif; ?></td>
-                <td><?= e($v['elegido']) ?></td>
-              </tr>
-              <?php endforeach; ?>
-            </tbody>
-          </table>
-        </div>
-        <?php endif; ?>
-        <div class="actions">
-          <a class="btn ghost" href="?">Actualizar</a>
-          <a class="btn ghost" href="?csv=1">Descargar Excel (CSV)</a>
-        </div>
-        <p class="small">"Mismo dispositivo" marca votos enviados desde el mismo celular y conexión: puede ser alguien votando por otros, o dos personas que compartieron el teléfono.</p>
-      </div>
-    </section>
   </main>
 </div>
 <script src="../cielo.js?v=1"></script>
