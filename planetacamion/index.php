@@ -58,7 +58,6 @@ button:hover{background:var(--azul-2)}
 </head>
 <body>
 <form class="caja" method="post" action="./">
-  <p class="eyebrow">Relevamiento a transportistas</p>
   <h1>Planeta Camión Seguros</h1>
   <p class="sub">Ingresá el código de acceso para ver el informe.</p>
   <label for="codigo">Código de acceso</label>
