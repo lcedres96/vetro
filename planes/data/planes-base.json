@@ -1,689 +1,1928 @@
 {
- "version": 1,
- "actualizado": "2026-12-28",
- "companias": {
-  "rivadavia": {
-   "nombre": "Seguros Rivadavia",
-   "logo": "assets/logos/rivadavia.png",
-   "alto": 110
+  "version": 1,
+  "actualizado": "2026-12-28",
+  "companias": {
+    "rivadavia": {
+      "nombre": "Seguros Rivadavia",
+      "logo": "assets/logos/rivadavia.png",
+      "alto": 110
+    },
+    "mercantil": {
+      "nombre": "La Mercantil Andina",
+      "logo": "assets/logos/mercantil.png",
+      "alto": 110
+    },
+    "sancor": {
+      "nombre": "Sancor Seguros",
+      "alto": 94,
+      "logo": "assets/logos/sancor.png"
+    },
+    "zurich": {
+      "nombre": "Zurich",
+      "logo": "assets/logos/zurich.png",
+      "alto": 100
+    },
+    "atm": {
+      "nombre": "ATM Seguros",
+      "logo": "assets/logos/atm.png",
+      "alto": 110
+    }
   },
-  "mercantil": {
-   "nombre": "La Mercantil Andina",
-   "logo": "assets/logos/mercantil.png",
-   "alto": 110
-  },
-  "sancor": {
-   "nombre": "Sancor Seguros",
-   "alto": 94,
-   "logo": "assets/logos/sancor.png"
-  }
- },
- "planes": [
-  {
-   "id": "rivadavia-plan-a",
-   "cia": "rivadavia",
-   "cat": "Responsabilidad civil",
-   "nombre": "Plan A",
-   "bajada": "Lo esencial para circular: responsabilidad civil.",
-   "chips": [],
-   "items": [
-    [
-     "Daños a terceros",
-     "Lesiones, muerte o daños a cosas de personas que no viajan en tu vehículo."
-    ],
-    [
-     "Personas transportadas",
-     "Lesiones o muerte de quienes viajan en tu vehículo."
-    ]
-   ]
-  },
-  {
-   "id": "rivadavia-plan-f",
-   "cia": "rivadavia",
-   "cat": "Responsabilidad civil",
-   "nombre": "Plan F",
-   "bajada": "Responsabilidad civil, más robo e incendio total.",
-   "chips": [],
-   "items": [
-    [
-     "Daños a terceros",
-     "Lesiones, muerte o daños a cosas de personas que no viajan en tu vehículo."
-    ],
-    [
-     "Personas transportadas",
-     "Lesiones o muerte de quienes viajan en tu vehículo."
-    ],
-    [
-     "Robo e incendio total",
-     "Pérdida total del vehículo por incendio, robo o hurto."
-    ]
-   ]
-  },
-  {
-   "id": "rivadavia-plan-b",
-   "cia": "rivadavia",
-   "cat": "Responsabilidad civil",
-   "nombre": "Plan B",
-   "bajada": "Responsabilidad civil, más pérdida total también por accidente.",
-   "chips": [],
-   "items": [
-    [
-     "Daños a terceros",
-     "Lesiones, muerte o daños a cosas de personas que no viajan en tu vehículo."
-    ],
-    [
-     "Personas transportadas",
-     "Lesiones o muerte de quienes viajan en tu vehículo."
-    ],
-    [
-     "Pérdida total",
-     "Por accidente, incendio, robo o hurto."
-    ]
-   ]
-  },
-  {
-   "id": "rivadavia-plan-g",
-   "cia": "rivadavia",
-   "cat": "Responsabilidad civil",
-   "nombre": "Plan G",
-   "bajada": "Responsabilidad civil, más robo e incendio total y parcial.",
-   "chips": [],
-   "items": [
-    [
-     "Daños a terceros",
-     "Lesiones, muerte o daños a cosas de personas que no viajan en tu vehículo."
-    ],
-    [
-     "Personas transportadas",
-     "Lesiones o muerte de quienes viajan en tu vehículo."
-    ],
-    [
-     "Robo e incendio, total y parcial",
-     "Pérdida total o parcial por incendio, robo o hurto."
-    ]
-   ]
-  },
-  {
-   "id": "rivadavia-plan-c",
-   "cia": "rivadavia",
-   "cat": "Terceros completos",
-   "nombre": "Plan C",
-   "bajada": "Terceros completos con cristales laterales, cerraduras y grúa.",
-   "chips": [
-    "6 grúas al año",
-    "Cristales laterales"
-   ],
-   "items": [
-    [
-     "Responsabilidad civil",
-     "Lesiones, muerte o daños a terceros."
-    ],
-    [
-     "Pérdida total por accidente",
-     ""
-    ],
-    [
-     "Incendio, robo o hurto",
-     "Pérdida total o parcial."
-    ],
-    [
-     "Reposición de cristales laterales",
-     ""
-    ],
-    [
-     "Reposición de cerraduras exteriores",
-     ""
-    ],
-    [
-     "Grúa",
-     "6 servicios al año, hasta 1 por mes, hasta 200 km."
-    ]
-   ]
-  },
-  {
-   "id": "rivadavia-plan-m",
-   "cia": "rivadavia",
-   "cat": "Terceros completos",
-   "nombre": "Plan M",
-   "bajada": "Terceros completos con luneta, parabrisas y 12 grúas al año.",
-   "chips": [
-    "Luneta y parabrisas",
-    "12 grúas al año"
-   ],
-   "items": [
-    [
-     "Responsabilidad civil",
-     "Lesiones, muerte o daños a terceros."
-    ],
-    [
-     "Pérdida total por accidente",
-     ""
-    ],
-    [
-     "Incendio, robo o hurto",
-     "Pérdida total o parcial."
-    ],
-    [
-     "Reposición de cristales laterales",
-     ""
-    ],
-    [
-     "Reposición por robo",
-     "Antena, criquet, llave de rueda, cubiertas y cerradura."
-    ],
-    [
-     "Luneta y parabrisas",
-     "Con límite de cobertura."
-    ],
-    [
-     "Grúa",
-     "12 servicios al año, hasta 1 por mes, hasta 300 km."
-    ]
-   ]
-  },
-  {
-   "id": "rivadavia-plan-p",
-   "cia": "rivadavia",
-   "cat": "Terceros completos",
-   "nombre": "Plan P",
-   "bajada": "Terceros completos con granizo, luneta y parabrisas.",
-   "chips": [
-    "Granizo",
-    "Luneta y parabrisas",
-    "12 grúas al año"
-   ],
-   "items": [
-    [
-     "Responsabilidad civil",
-     "Lesiones, muerte o daños a terceros."
-    ],
-    [
-     "Pérdida total por accidente",
-     ""
-    ],
-    [
-     "Incendio, robo o hurto",
-     "Pérdida total o parcial."
-    ],
-    [
-     "Reposición de cristales laterales",
-     ""
-    ],
-    [
-     "Reposición por robo",
-     "Antena, criquet, llave de rueda, cubiertas y cerradura."
-    ],
-    [
-     "Luneta y parabrisas",
-     "Con límite de cobertura."
-    ],
-    [
-     "Granizo",
-     "Hasta el 10% de la suma asegurada."
-    ],
-    [
-     "Grúa",
-     "12 servicios al año, hasta 1 por mes, hasta 300 km."
-    ]
-   ]
-  },
-  {
-   "id": "rivadavia-plan-mx",
-   "cia": "rivadavia",
-   "cat": "Terceros completos",
-   "nombre": "Plan MX",
-   "bajada": "Terceros completos con luneta, parabrisas y granizo al 100%.",
-   "chips": [
-    "Granizo al 100%",
-    "Cristal del techo",
-    "12 grúas al año"
-   ],
-   "items": [
-    [
-     "Responsabilidad civil",
-     "Lesiones, muerte o daños a terceros."
-    ],
-    [
-     "Pérdida total por accidente",
-     ""
-    ],
-    [
-     "Incendio, robo o hurto",
-     "Pérdida total o parcial."
-    ],
-    [
-     "Reposición de cristales laterales",
-     ""
-    ],
-    [
-     "Reposición por robo",
-     "Antena, criquet, llave de rueda, cubiertas y cerradura."
-    ],
-    [
-     "Luneta, parabrisas y granizo al 100%",
-     ""
-    ],
-    [
-     "Rotura del cristal del techo",
-     ""
-    ],
-    [
-     "Grúa",
-     "12 servicios al año, hasta 1 por mes, hasta 300 km."
-    ]
-   ]
-  },
-  {
-   "id": "rivadavia-plan-d",
-   "cia": "rivadavia",
-   "cat": "Todo riesgo",
-   "nombre": "Plan D",
-   "bajada": "Todo riesgo con franquicia del 5% y auto sustituto.",
-   "chips": [
-    "Franquicia 5%",
-    "Auto sustituto",
-    "Granizo al 100%"
-   ],
-   "items": [
-    [
-     "Responsabilidad civil",
-     "Lesiones, muerte o daños a terceros."
-    ],
-    [
-     "Pérdida total por accidente",
-     ""
-    ],
-    [
-     "Incendio, robo o hurto",
-     "Pérdida total o parcial."
-    ],
-    [
-     "Reposición de cristales laterales",
-     ""
-    ],
-    [
-     "Reposición por robo",
-     "Antena, criquet, llave de rueda, cubiertas y cerradura."
-    ],
-    [
-     "Luneta, parabrisas y granizo al 100%",
-     ""
-    ],
-    [
-     "Grúa",
-     "12 servicios al año, hasta 1 por mes, hasta 300 km."
-    ],
-    [
-     "Auto sustituto",
-     "En caso de robo total."
-    ],
-    [
-     "Franquicia del 5%",
-     "Para los daños por accidente."
-    ]
-   ]
-  },
-  {
-   "id": "mercantil-m-basico",
-   "cia": "mercantil",
-   "cat": "Terceros completos",
-   "nombre": "Plan M Básico",
-   "bajada": "Responsabilidad civil, robo, incendio y accidente total.",
-   "chips": [],
-   "items": [
-    [
-     "Responsabilidad civil limitada",
-     "Daños a terceros, con límite de cobertura."
-    ],
-    [
-     "Incendio total y parcial",
-     ""
-    ],
-    [
-     "Robo o hurto total y parcial",
-     ""
-    ],
-    [
-     "Daños totales por accidente",
-     ""
-    ]
-   ]
-  },
-  {
-   "id": "mercantil-m-plus",
-   "cia": "mercantil",
-   "cat": "Terceros completos",
-   "nombre": "Plan M Plus",
-   "bajada": "Terceros completos con luneta, parabrisas y granizo sin límite.",
-   "chips": [
-    "Granizo sin límite",
-    "Luneta y parabrisas",
-    "Inundación"
-   ],
-   "items": [
-    [
-     "Responsabilidad civil limitada",
-     "Daños a terceros, con límite de cobertura."
-    ],
-    [
-     "Incendio total y parcial",
-     ""
-    ],
-    [
-     "Robo o hurto total y parcial",
-     ""
-    ],
-    [
-     "Daños totales por accidente",
-     ""
-    ],
-    [
-     "Daños parciales al amparo del robo total",
-     "Si te roban el vehículo y aparece, cubre los daños parciales."
-    ],
-    [
-     "Granizo e inundación",
-     "Daños parciales."
-    ],
-    [
-     "Luneta, parabrisas y granizo",
-     "Sin límite."
-    ]
-   ]
-  },
-  {
-   "id": "sancor-garage",
-   "cia": "sancor",
-   "cat": "Cobertura garage",
-   "nombre": "Garage",
-   "bajada": "Protección contra incendio y robo del vehículo.",
-   "chips": [],
-   "items": [
-    [
-     "Incendio parcial",
-     ""
-    ],
-    [
-     "Incendio total",
-     ""
-    ],
-    [
-     "Robo y hurto total",
-     ""
-    ]
-   ]
-  },
-  {
-   "id": "sancor-auto-max-15",
-   "cia": "sancor",
-   "cat": "Línea Auto Max",
-   "nombre": "Auto Max 15",
-   "bajada": "Responsabilidad civil, incendio y robo total.",
-   "chips": [],
-   "items": [
-    [
-     "Responsabilidad civil",
-     "Daños a terceros."
-    ],
-    [
-     "Incendio total",
-     ""
-    ],
-    [
-     "Robo y hurto total",
-     ""
-    ],
-    [
-     "Lock out o tumulto popular",
-     "Daños causados por estos hechos, según la cobertura contratada."
-    ]
-   ]
-  },
-  {
-   "id": "sancor-auto-max-3",
-   "cia": "sancor",
-   "cat": "Línea Auto Max",
-   "nombre": "Auto Max 3",
-   "bajada": "Robo e incendio total y parcial, con asistencia en viaje y legal.",
-   "chips": [
-    "Asistencia en viaje",
-    "Países limítrofes"
-   ],
-   "items": [
-    [
-     "Responsabilidad civil",
-     "Daños a terceros."
-    ],
-    [
-     "Incendio total y parcial",
-     ""
-    ],
-    [
-     "Robo y hurto total y parcial",
-     ""
-    ],
-    [
-     "Destrucción total al 80%",
-     "Pérdida total cuando el daño supera el 80%."
-    ],
-    [
-     "Lock out o tumulto popular",
-     "Daños causados por estos hechos, según la cobertura contratada."
-    ],
-    [
-     "Asistencia en viaje",
-     "Al vehículo y a las personas, con un llamado."
-    ],
-    [
-     "Asistencia legal y jurídica",
-     "Asesoramiento profesional ante un siniestro."
-    ],
-    [
-     "Extensión a países limítrofes",
-     ""
-    ]
-   ]
-  },
-  {
-   "id": "sancor-auto-max-13",
-   "cia": "sancor",
-   "cat": "Línea Auto Max",
-   "nombre": "Auto Max 13",
-   "bajada": "Incendio, robo y accidente total, con sistema CLEAS.",
-   "chips": [
-    "Accidente total",
-    "CLEAS"
-   ],
-   "items": [
-    [
-     "Responsabilidad civil",
-     "Daños a terceros."
-    ],
-    [
-     "Incendio total",
-     ""
-    ],
-    [
-     "Robo y hurto total",
-     ""
-    ],
-    [
-     "Accidente total",
-     "Destrucción total al 80%."
-    ],
-    [
-     "Lock out o tumulto popular",
-     "Daños causados por estos hechos, según la cobertura contratada."
-    ],
-    [
-     "Extensión a países limítrofes",
-     ""
-    ],
-    [
-     "CLEAS",
-     "Sistema de compensación de siniestros entre aseguradoras."
-    ]
-   ]
-  },
-  {
-   "id": "sancor-auto-max-6",
-   "cia": "sancor",
-   "cat": "Línea Auto Max",
-   "nombre": "Auto Max 6",
-   "bajada": "Granizo, terremoto e inundación sin límites ni deducibles.",
-   "chips": [
-    "Granizo sin límites",
-    "Asistencia en viaje",
-    "CLEAS"
-   ],
-   "items": [
-    [
-     "Responsabilidad civil",
-     "Daños a terceros."
-    ],
-    [
-     "Incendio total y parcial",
-     ""
-    ],
-    [
-     "Robo y hurto total y parcial",
-     ""
-    ],
-    [
-     "Accidente total",
-     "Destrucción total al 80%."
-    ],
-    [
-     "Granizo, terremoto e inundación",
-     "Pérdidas parciales o totales, sin límites ni deducibles."
-    ],
-    [
-     "Lock out o tumulto popular",
-     "Según la cobertura contratada."
-    ],
-    [
-     "Asistencia en viaje",
-     "Al vehículo y a las personas."
-    ],
-    [
-     "Asistencia legal",
-     "Asesoramiento profesional ante un siniestro."
-    ],
-    [
-     "Extensión a países limítrofes",
-     ""
-    ],
-    [
-     "CLEAS",
-     "Compensación de siniestros entre aseguradoras."
-    ]
-   ]
-  },
-  {
-   "id": "sancor-auto-premium-max",
-   "cia": "sancor",
-   "cat": "Terceros completos · con asistencia",
-   "nombre": "Auto Premium Max",
-   "bajada": "Reposición a 0 km, cristales y granizo sin límites ni deducibles.",
-   "chips": [
-    "Reposición 0 km",
-    "Cristales sin límite",
-    "Granizo sin límite"
-   ],
-   "items": [
-    [
-     "Reposición a 0 km",
-     "Por robo, hurto, incendio o accidente total, en el primer año del 0 km."
-    ],
-    [
-     "Cristales",
-     "Parabrisas, luneta, laterales y techo, sin límites ni deducibles."
-    ],
-    [
-     "Granizo, terremoto e inundación",
-     "Parcial o total, sin límites ni deducibles."
-    ],
-    [
-     "Responsabilidad civil",
-     "A terceros y a personas transportadas."
-    ],
-    [
-     "Incendio",
-     "Parcial o total, sin deducibles."
-    ],
-    [
-     "Robo o hurto",
-     "Parcial o total."
-    ],
-    [
-     "Accidente total",
-     "100% de la suma asegurada si la destrucción supera el 80%."
-    ],
-    [
-     "Cerraduras",
-     "Rotura por robo o intento, sin límite de eventos ni deducibles."
-    ],
-    [
-     "Daños parciales por robo total",
-     "Si el vehículo aparece, sin topes ni deducibles."
-    ],
-    [
-     "Lock out o tumulto popular",
-     ""
-    ],
-    [
-     "Asistencia en viaje",
-     "Al vehículo y a las personas."
-    ],
-    [
-     "Asistencia legal",
-     "Ante un siniestro."
-    ],
-    [
-     "Gastos de gestoría",
-     "En robo o hurto total y destrucción total."
-    ],
-    [
-     "Extensión a países limítrofes",
-     ""
-    ]
-   ]
-  },
-  {
-   "id": "sancor-todo-riesgo",
-   "cia": "sancor",
-   "cat": "Todo riesgo",
-   "nombre": "Todo Riesgo",
-   "bajada": "Todo lo de Auto Premium Max, más daños parciales por accidente.",
-   "chips": [
-    "Accidente parcial",
-    "Franquicia a elección"
-   ],
-   "incluye": {
-    "titulo": "Incluye todo Auto Premium Max",
-    "lista": [
-     "Reposición a 0 km",
-     "Cristales sin límite",
-     "Granizo, terremoto e inundación",
-     "Responsabilidad civil",
-     "Incendio y robo total y parcial",
-     "Accidente total",
-     "Cerraduras",
-     "Asistencia en viaje y legal",
-     "Gastos de gestoría",
-     "Países limítrofes"
-    ]
-   },
-   "items": [
-    [
-     "Accidente parcial",
-     "Protección de los daños parciales por accidente."
-    ],
-    [
-     "Franquicia a elección",
-     "Franquicias variables: elegís la que más te conviene."
-    ]
-   ]
-  }
- ]
+  "planes": [
+    {
+      "id": "rivadavia-plan-a",
+      "cia": "rivadavia",
+      "cat": "Básico",
+      "nombre": "Plan A",
+      "bajada": "Responsabilidad civil: lo esencial para circular.",
+      "chips": [
+        "Países limítrofes"
+      ],
+      "items": [
+        [
+          "Responsabilidad civil",
+          "A terceros transportados y no transportados."
+        ],
+        [
+          "Accidentes personales del conductor",
+          ""
+        ],
+        [
+          "Países limítrofes sin cargo",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "rivadavia-plan-f",
+      "cia": "rivadavia",
+      "cat": "Básico",
+      "nombre": "Plan F",
+      "bajada": "Auto Base: responsabilidad civil más pérdida total por incendio y robo.",
+      "chips": [
+        "Robo total",
+        "Incendio total"
+      ],
+      "items": [
+        [
+          "Responsabilidad civil",
+          "A terceros transportados y no transportados."
+        ],
+        [
+          "Incendio y robo o hurto",
+          "Pérdida total."
+        ],
+        [
+          "Accidentes personales del conductor",
+          ""
+        ],
+        [
+          "Países limítrofes sin cargo",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "rivadavia-plan-b",
+      "cia": "rivadavia",
+      "cat": "Básico",
+      "nombre": "Plan B",
+      "bajada": "Auto Total: pérdida total por accidente, incendio y robo.",
+      "chips": [
+        "Accidente total",
+        "Robo total"
+      ],
+      "items": [
+        [
+          "Responsabilidad civil",
+          "A terceros transportados y no transportados."
+        ],
+        [
+          "Accidente, incendio y robo o hurto",
+          "Pérdida total."
+        ],
+        [
+          "Accidentes personales del conductor",
+          ""
+        ],
+        [
+          "Países limítrofes sin cargo",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "rivadavia-plan-g",
+      "cia": "rivadavia",
+      "cat": "Básico",
+      "nombre": "Plan G",
+      "bajada": "Auto Más: incendio y robo total y parcial, con cristales, cerraduras y ruedas.",
+      "chips": [
+        "Robo parcial",
+        "Cristales laterales"
+      ],
+      "items": [
+        [
+          "Responsabilidad civil",
+          "A terceros transportados y no transportados."
+        ],
+        [
+          "Incendio y robo o hurto",
+          "Pérdida total y parcial."
+        ],
+        [
+          "Cristales laterales y cerraduras",
+          "Por robo o su tentativa."
+        ],
+        [
+          "Reposición de ruedas",
+          "Con franquicia establecida."
+        ],
+        [
+          "Países limítrofes sin cargo",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "rivadavia-plan-c",
+      "cia": "rivadavia",
+      "cat": "Terceros completo",
+      "nombre": "Plan C",
+      "bajada": "Terceros completo: suma la pérdida total por accidente.",
+      "chips": [
+        "Accidente total",
+        "Robo parcial",
+        "Ruedas"
+      ],
+      "items": [
+        [
+          "Responsabilidad civil",
+          "A terceros transportados y no transportados."
+        ],
+        [
+          "Pérdida total por accidente",
+          ""
+        ],
+        [
+          "Incendio y robo o hurto",
+          "Pérdida total y parcial."
+        ],
+        [
+          "Cristales laterales y cerraduras",
+          "Por robo o su tentativa."
+        ],
+        [
+          "Reposición de ruedas",
+          "Con franquicia establecida."
+        ],
+        [
+          "Accidentes personales del conductor",
+          ""
+        ],
+        [
+          "Países limítrofes sin cargo",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "rivadavia-plan-m",
+      "cia": "rivadavia",
+      "cat": "Terceros completo",
+      "nombre": "Plan M",
+      "bajada": "Mega Plan: terceros completo con luneta, parabrisas y reposición a 0 km.",
+      "chips": [
+        "Reposición 0 km",
+        "Luneta y parabrisas"
+      ],
+      "items": [
+        [
+          "Responsabilidad civil",
+          "A terceros transportados y no transportados."
+        ],
+        [
+          "Pérdida total por accidente",
+          ""
+        ],
+        [
+          "Incendio y robo o hurto",
+          "Pérdida total y parcial."
+        ],
+        [
+          "Cristales laterales y cerraduras",
+          "Por daños o robo."
+        ],
+        [
+          "Luneta y parabrisas",
+          "Con límite fijo."
+        ],
+        [
+          "Ruedas, crique, llave y antena",
+          "Reposición por robo."
+        ],
+        [
+          "Reposición a 0 km",
+          "Por robo total, vehículo del año."
+        ],
+        [
+          "Accidentes personales",
+          "Conductor y ocupantes."
+        ]
+      ]
+    },
+    {
+      "id": "rivadavia-plan-p",
+      "cia": "rivadavia",
+      "cat": "Terceros completo",
+      "nombre": "Plan P",
+      "bajada": "Mega Premium: suma granizo y daños parciales al amparo del robo total.",
+      "chips": [
+        "Granizo",
+        "Reposición 0 km"
+      ],
+      "items": [
+        [
+          "Responsabilidad civil",
+          "A terceros transportados y no transportados."
+        ],
+        [
+          "Pérdida total por accidente",
+          ""
+        ],
+        [
+          "Incendio y robo o hurto",
+          "Pérdida total y parcial."
+        ],
+        [
+          "Cristales laterales y cerraduras",
+          "Por daños o robo."
+        ],
+        [
+          "Luneta y parabrisas",
+          "Con límite fijo."
+        ],
+        [
+          "Granizo",
+          "Hasta el 10% de la suma asegurada."
+        ],
+        [
+          "Daños al amparo del robo total",
+          "Con límite fijo."
+        ],
+        [
+          "Reposición a 0 km",
+          "Por robo total, vehículo del año."
+        ]
+      ]
+    },
+    {
+      "id": "rivadavia-plan-mx",
+      "cia": "rivadavia",
+      "cat": "Terceros completo",
+      "nombre": "Plan MX",
+      "bajada": "Mega Max: luneta, parabrisas, techo y granizo sin límite.",
+      "chips": [
+        "Granizo sin límite",
+        "Cristal de techo"
+      ],
+      "items": [
+        [
+          "Responsabilidad civil",
+          "A terceros transportados y no transportados."
+        ],
+        [
+          "Pérdida total por accidente",
+          ""
+        ],
+        [
+          "Incendio y robo o hurto",
+          "Pérdida total y parcial."
+        ],
+        [
+          "Cristales laterales y cerraduras",
+          "Por daños o robo."
+        ],
+        [
+          "Luneta, parabrisas y techo",
+          "Sin límite."
+        ],
+        [
+          "Granizo",
+          "Sin límite."
+        ],
+        [
+          "Daños al amparo del robo total",
+          "Sin límite."
+        ],
+        [
+          "Reposición a 0 km",
+          "Por robo total, vehículo del año."
+        ]
+      ]
+    },
+    {
+      "id": "rivadavia-plan-d",
+      "cia": "rivadavia",
+      "cat": "Todo riesgo",
+      "nombre": "Plan D",
+      "bajada": "Todo riesgo sin franquicia: la protección más completa.",
+      "chips": [
+        "Sin franquicia",
+        "Todo riesgo"
+      ],
+      "items": [
+        [
+          "Daños parciales por accidente",
+          "Se cubre el 100% de la reparación, sin franquicia."
+        ],
+        [
+          "Pérdida total por accidente",
+          ""
+        ]
+      ],
+      "incluye": {
+        "titulo": "Incluye todo Plan MX",
+        "lista": [
+          "Responsabilidad civil",
+          "Incendio y robo",
+          "Cristales y techo sin límite",
+          "Granizo sin límite",
+          "Reposición a 0 km",
+          "Países limítrofes"
+        ]
+      }
+    },
+    {
+      "id": "rivadavia-plan-d-franquicia",
+      "cia": "rivadavia",
+      "cat": "Todo riesgo",
+      "nombre": "Plan D con franquicia",
+      "bajada": "Todo riesgo con franquicia variable, a elección.",
+      "chips": [
+        "Franquicia a elección",
+        "Todo riesgo"
+      ],
+      "items": [
+        [
+          "Daños parciales por accidente",
+          "Franquicia del 1% al 5% de la suma asegurada, a elección."
+        ],
+        [
+          "Pérdida total por accidente",
+          ""
+        ]
+      ],
+      "incluye": {
+        "titulo": "Incluye todo Plan MX",
+        "lista": [
+          "Responsabilidad civil",
+          "Incendio y robo",
+          "Cristales y techo sin límite",
+          "Granizo sin límite",
+          "Reposición a 0 km",
+          "Países limítrofes"
+        ]
+      }
+    },
+    {
+      "id": "mercantil-plan-a",
+      "cia": "mercantil",
+      "cat": "Responsabilidad civil",
+      "nombre": "Plan A",
+      "bajada": "Responsabilidad civil, con asistencia legal y cobertura en países limítrofes.",
+      "chips": [
+        "Asistencia legal"
+      ],
+      "items": [
+        [
+          "Responsabilidad civil",
+          "A personas, transportadas o no, y daños materiales."
+        ],
+        [
+          "Asistencia legal",
+          ""
+        ],
+        [
+          "Países limítrofes",
+          "Cobertura incluida."
+        ],
+        [
+          "Accidentes personales",
+          "Para el conductor o asegurado."
+        ]
+      ]
+    },
+    {
+      "id": "mercantil-plan-b0",
+      "cia": "mercantil",
+      "cat": "Robo total",
+      "nombre": "Plan B0",
+      "bajada": "Responsabilidad civil más robo o hurto total.",
+      "chips": [
+        "Robo total"
+      ],
+      "items": [
+        [
+          "Responsabilidad civil",
+          "A personas, transportadas o no, y daños materiales."
+        ],
+        [
+          "Robo o hurto total",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "mercantil-plan-b3",
+      "cia": "mercantil",
+      "cat": "Incendio",
+      "nombre": "Plan B3",
+      "bajada": "Responsabilidad civil más incendio total y parcial.",
+      "chips": [
+        "Incendio parcial"
+      ],
+      "items": [
+        [
+          "Responsabilidad civil",
+          "A personas, transportadas o no, y daños materiales."
+        ],
+        [
+          "Incendio total y parcial",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "mercantil-plan-b1",
+      "cia": "mercantil",
+      "cat": "Pérdida total",
+      "nombre": "Plan B1",
+      "bajada": "Responsabilidad civil más robo e incendio total.",
+      "chips": [
+        "Robo total",
+        "Incendio total"
+      ],
+      "items": [
+        [
+          "Responsabilidad civil",
+          "A personas, transportadas o no, y daños materiales."
+        ],
+        [
+          "Robo o hurto total",
+          ""
+        ],
+        [
+          "Incendio total",
+          ""
+        ],
+        [
+          "Auxilio mecánico y remolque",
+          "Hasta 150 km en Argentina."
+        ],
+        [
+          "Robo e incendio sin franquicia",
+          ""
+        ],
+        [
+          "Asistencia legal y países limítrofes",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "mercantil-plan-b",
+      "cia": "mercantil",
+      "cat": "Pérdida total",
+      "nombre": "Plan B",
+      "bajada": "Responsabilidad civil más robo, incendio y destrucción total.",
+      "chips": [
+        "Destrucción total",
+        "Robo total"
+      ],
+      "items": [
+        [
+          "Responsabilidad civil",
+          "A personas, transportadas o no, y daños materiales."
+        ],
+        [
+          "Robo o hurto total",
+          ""
+        ],
+        [
+          "Incendio total",
+          ""
+        ],
+        [
+          "Destrucción total",
+          "Por accidente."
+        ],
+        [
+          "Auxilio mecánico y remolque",
+          "Hasta 150 km en Argentina."
+        ],
+        [
+          "Robo e incendio sin franquicia",
+          ""
+        ],
+        [
+          "Asistencia legal y países limítrofes",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "mercantil-plan-c1",
+      "cia": "mercantil",
+      "cat": "Terceros completo",
+      "nombre": "Plan C1",
+      "bajada": "Robo e incendio total y parcial.",
+      "chips": [
+        "Robo parcial",
+        "Incendio parcial"
+      ],
+      "items": [
+        [
+          "Responsabilidad civil",
+          "A personas, transportadas o no, y daños materiales."
+        ],
+        [
+          "Robo o hurto total y parcial",
+          ""
+        ],
+        [
+          "Incendio total y parcial",
+          ""
+        ],
+        [
+          "Auxilio mecánico y remolque",
+          "Hasta 150 km en Argentina."
+        ]
+      ]
+    },
+    {
+      "id": "mercantil-plan-c",
+      "cia": "mercantil",
+      "cat": "Terceros completo",
+      "nombre": "Plan C",
+      "bajada": "Robo e incendio total y parcial, más destrucción total.",
+      "chips": [
+        "Destrucción total",
+        "Robo parcial"
+      ],
+      "items": [
+        [
+          "Responsabilidad civil",
+          "A personas, transportadas o no, y daños materiales."
+        ],
+        [
+          "Robo o hurto total y parcial",
+          ""
+        ],
+        [
+          "Incendio total y parcial",
+          ""
+        ],
+        [
+          "Destrucción total",
+          "Por accidente."
+        ],
+        [
+          "Auxilio mecánico y remolque",
+          "Hasta 150 km en Argentina."
+        ]
+      ]
+    },
+    {
+      "id": "mercantil-m-basico",
+      "cia": "mercantil",
+      "cat": "Terceros completo",
+      "nombre": "Plan M Básica",
+      "bajada": "Terceros completo con reposición de cubiertas y accidentes personales para la familia.",
+      "chips": [
+        "Cubiertas",
+        "Auxilio 250 km"
+      ],
+      "items": [
+        [
+          "Responsabilidad civil",
+          "A personas, transportadas o no, y daños materiales."
+        ],
+        [
+          "Robo o hurto total y parcial",
+          ""
+        ],
+        [
+          "Incendio total y parcial",
+          ""
+        ],
+        [
+          "Destrucción total",
+          "Por accidente."
+        ],
+        [
+          "Reposición de cubiertas",
+          "1 por año."
+        ],
+        [
+          "Auxilio mecánico y remolque",
+          "Hasta 250 km en Argentina."
+        ],
+        [
+          "Accidentes personales",
+          "Conductor y familia."
+        ],
+        [
+          "Asistencia legal y países limítrofes",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "mercantil-m-plus",
+      "cia": "mercantil",
+      "cat": "Terceros completo",
+      "nombre": "Plan M Plus",
+      "bajada": "Terceros completo con cristales, granizo e inundación.",
+      "chips": [
+        "Granizo",
+        "Luneta y parabrisas",
+        "Inundación"
+      ],
+      "items": [
+        [
+          "Responsabilidad civil",
+          "A personas, transportadas o no, y daños materiales."
+        ],
+        [
+          "Robo o hurto total y parcial",
+          ""
+        ],
+        [
+          "Incendio total y parcial",
+          ""
+        ],
+        [
+          "Destrucción total",
+          "Por accidente."
+        ],
+        [
+          "Luneta, parabrisas y techo",
+          "2 eventos por año."
+        ],
+        [
+          "Laterales y cerraduras",
+          "1 evento por año."
+        ],
+        [
+          "Granizo e inundación",
+          "Daños parciales."
+        ],
+        [
+          "Daños al amparo del robo total",
+          "Hasta el 40% de la suma asegurada."
+        ]
+      ]
+    },
+    {
+      "id": "mercantil-plan-d2",
+      "cia": "mercantil",
+      "cat": "Todo riesgo",
+      "nombre": "Plan D2",
+      "bajada": "Todo riesgo con franquicia: daños parciales por accidente y todos los cristales.",
+      "chips": [
+        "Todo riesgo",
+        "Cristales al 100%"
+      ],
+      "items": [
+        [
+          "Daños parciales por accidente",
+          "Franquicia del 2% al 5% (7% o 10% en vehículos chinos)."
+        ],
+        [
+          "Cristales, cerraduras y robo",
+          "Al 100% de la suma asegurada."
+        ]
+      ],
+      "incluye": {
+        "titulo": "Incluye todo Plan M Plus",
+        "lista": [
+          "Responsabilidad civil",
+          "Robo e incendio",
+          "Destrucción total",
+          "Granizo e inundación",
+          "Cubiertas",
+          "Auxilio 300 km"
+        ]
+      }
+    },
+    {
+      "id": "sancor-auto-max-1",
+      "cia": "sancor",
+      "cat": "Responsabilidad civil",
+      "nombre": "Auto Max 1",
+      "bajada": "Responsabilidad civil: lo esencial para circular.",
+      "chips": [
+        "Países limítrofes"
+      ],
+      "items": [
+        [
+          "Responsabilidad civil",
+          "Lesiones, muerte o daños a terceros."
+        ],
+        [
+          "Países limítrofes sin costo",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "sancor-auto-max-incendio",
+      "cia": "sancor",
+      "cat": "Incendio",
+      "nombre": "Auto Max Incendio",
+      "bajada": "Responsabilidad civil más incendio total y parcial.",
+      "chips": [
+        "Incendio parcial"
+      ],
+      "items": [
+        [
+          "Responsabilidad civil",
+          "Lesiones, muerte o daños a terceros."
+        ],
+        [
+          "Incendio total y parcial",
+          ""
+        ],
+        [
+          "Países limítrofes sin costo",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "sancor-auto-max-15",
+      "cia": "sancor",
+      "cat": "Pérdida total",
+      "nombre": "Auto Max 15",
+      "bajada": "Responsabilidad civil más incendio y robo total.",
+      "chips": [
+        "Robo total",
+        "Incendio total"
+      ],
+      "items": [
+        [
+          "Responsabilidad civil",
+          "Lesiones, muerte o daños a terceros."
+        ],
+        [
+          "Incendio total",
+          ""
+        ],
+        [
+          "Robo o hurto total",
+          ""
+        ],
+        [
+          "Países limítrofes sin costo",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "sancor-auto-max-3",
+      "cia": "sancor",
+      "cat": "Terceros completo",
+      "nombre": "Auto Max 3",
+      "bajada": "Incendio total y parcial, y robo total y parcial.",
+      "chips": [
+        "Robo parcial",
+        "Asistencia"
+      ],
+      "items": [
+        [
+          "Responsabilidad civil",
+          "Lesiones, muerte o daños a terceros."
+        ],
+        [
+          "Incendio total y parcial",
+          ""
+        ],
+        [
+          "Robo o hurto total y parcial",
+          "Parcial: solo autos y pick ups."
+        ],
+        [
+          "Asistencia al vehículo y a las personas",
+          ""
+        ],
+        [
+          "Destrucción total al 80%",
+          ""
+        ],
+        [
+          "Países limítrofes sin costo",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "sancor-auto-max-13",
+      "cia": "sancor",
+      "cat": "Pérdida total",
+      "nombre": "Auto Max 13",
+      "bajada": "Pérdida total por accidente, incendio y robo.",
+      "chips": [
+        "Accidente total",
+        "Asistencia"
+      ],
+      "items": [
+        [
+          "Responsabilidad civil",
+          "Lesiones, muerte o daños a terceros."
+        ],
+        [
+          "Accidente total",
+          "Sin cobertura de granizo."
+        ],
+        [
+          "Incendio total",
+          ""
+        ],
+        [
+          "Robo o hurto total",
+          ""
+        ],
+        [
+          "Asistencia al vehículo y a las personas",
+          ""
+        ],
+        [
+          "Destrucción total al 80%",
+          ""
+        ],
+        [
+          "Países limítrofes sin costo",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "sancor-auto-max-6",
+      "cia": "sancor",
+      "cat": "Terceros completo",
+      "nombre": "Auto Max 6",
+      "bajada": "Terceros completo con accidente total y granizo sin deducible.",
+      "chips": [
+        "Granizo",
+        "Accidente total"
+      ],
+      "items": [
+        [
+          "Responsabilidad civil",
+          "Lesiones, muerte o daños a terceros."
+        ],
+        [
+          "Accidente total",
+          ""
+        ],
+        [
+          "Granizo, terremoto e inundación",
+          "Daños totales y parciales, sin deducible."
+        ],
+        [
+          "Incendio y robo total y parcial",
+          ""
+        ],
+        [
+          "Asistencia al vehículo y a las personas",
+          ""
+        ],
+        [
+          "Países limítrofes sin costo",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "sancor-auto-premium-max",
+      "cia": "sancor",
+      "cat": "Terceros completo",
+      "nombre": "Auto Premium Max",
+      "bajada": "Reposición a 0 km, cristales y granizo sin límites ni deducibles.",
+      "chips": [
+        "Reposición 0 km",
+        "Cristales sin límite"
+      ],
+      "items": [
+        [
+          "Responsabilidad civil",
+          "Lesiones, muerte o daños a terceros."
+        ],
+        [
+          "Accidente total",
+          ""
+        ],
+        [
+          "Granizo, terremoto e inundación",
+          "Daños totales y parciales, sin deducible."
+        ],
+        [
+          "Incendio y robo total y parcial",
+          ""
+        ],
+        [
+          "Cristales sin límite",
+          "Hasta la suma asegurada."
+        ],
+        [
+          "Reposición a 0 km",
+          "Hasta 12 meses desde la factura."
+        ],
+        [
+          "Daños parciales al amparo del robo total",
+          "Sin deducible."
+        ],
+        [
+          "Asistencia jurídica y en viaje",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "sancor-todo-riesgo",
+      "cia": "sancor",
+      "cat": "Todo riesgo",
+      "nombre": "Todo Riesgo",
+      "bajada": "Todo lo de Auto Premium Max, más daños parciales por accidente.",
+      "chips": [
+        "Accidente parcial",
+        "Deducible a elección"
+      ],
+      "items": [
+        [
+          "Accidente parcial",
+          "Deducible del 1% al 8% de la suma asegurada, a elección."
+        ]
+      ],
+      "incluye": {
+        "titulo": "Incluye todo Auto Premium Max",
+        "lista": [
+          "Reposición a 0 km",
+          "Cristales sin límite",
+          "Granizo e inundación",
+          "Incendio y robo",
+          "Accidente total",
+          "Asistencia"
+        ]
+      }
+    },
+    {
+      "id": "atm-plan-a",
+      "cia": "atm",
+      "cat": "Responsabilidad civil",
+      "nombre": "Plan A",
+      "bajada": "Responsabilidad civil, con cobertura en el Mercosur.",
+      "chips": [
+        "Mercosur",
+        "Seguro de vida"
+      ],
+      "items": [
+        [
+          "Responsabilidad civil",
+          "Hasta $208.000.000."
+        ],
+        [
+          "Mercosur y países limítrofes",
+          "Extensión automática de cobertura."
+        ],
+        [
+          "Seguro de vida para el tomador",
+          "En la primera póliza con ATM."
+        ],
+        [
+          "Auxilio mecánico y remolque",
+          "Opcional, según el plan elegido."
+        ]
+      ]
+    },
+    {
+      "id": "atm-plan-b1",
+      "cia": "atm",
+      "cat": "Pérdida total",
+      "nombre": "Plan B1",
+      "bajada": "Responsabilidad civil más robo e incendio total.",
+      "chips": [
+        "Robo total",
+        "Incendio total"
+      ],
+      "items": [
+        [
+          "Responsabilidad civil",
+          "Hasta $208.000.000."
+        ],
+        [
+          "Robo o hurto total",
+          "Franquicia del 3%."
+        ],
+        [
+          "Incendio total",
+          "Franquicia del 3%."
+        ],
+        [
+          "Mercosur y países limítrofes",
+          "Extensión automática de cobertura."
+        ],
+        [
+          "Seguro de vida para el tomador",
+          "En la primera póliza con ATM."
+        ]
+      ]
+    },
+    {
+      "id": "atm-plan-b",
+      "cia": "atm",
+      "cat": "Pérdida total",
+      "nombre": "Plan B",
+      "bajada": "Robo e incendio total, más destrucción total por accidente.",
+      "chips": [
+        "Destrucción total",
+        "Robo total"
+      ],
+      "items": [
+        [
+          "Responsabilidad civil",
+          "Hasta $208.000.000."
+        ],
+        [
+          "Robo o hurto total",
+          ""
+        ],
+        [
+          "Incendio total",
+          ""
+        ],
+        [
+          "Destrucción total por accidente",
+          ""
+        ],
+        [
+          "Mercosur y países limítrofes",
+          "Extensión automática de cobertura."
+        ],
+        [
+          "Seguro de vida para el tomador",
+          "En la primera póliza con ATM."
+        ],
+        [
+          "Auxilio mecánico y remolque",
+          "Opcional, según el plan elegido."
+        ]
+      ]
+    },
+    {
+      "id": "atm-plan-c1",
+      "cia": "atm",
+      "cat": "Terceros completo",
+      "nombre": "Plan C1",
+      "bajada": "Robo e incendio total y parcial.",
+      "chips": [
+        "Robo parcial",
+        "Auxilio"
+      ],
+      "items": [
+        [
+          "Responsabilidad civil",
+          "Hasta $208.000.000."
+        ],
+        [
+          "Robo e incendio total y parcial",
+          ""
+        ],
+        [
+          "Robo de ruedas",
+          "1 rueda por año."
+        ],
+        [
+          "Auxilio mecánico y remolque",
+          "2 servicios por año."
+        ],
+        [
+          "Mercosur y países limítrofes",
+          "Extensión automática de cobertura."
+        ],
+        [
+          "Seguro de vida para el tomador",
+          "En la primera póliza con ATM."
+        ]
+      ]
+    },
+    {
+      "id": "atm-plan-c",
+      "cia": "atm",
+      "cat": "Terceros completo",
+      "nombre": "C Clásica",
+      "bajada": "Robo e incendio total y parcial, más destrucción total.",
+      "chips": [
+        "Destrucción total",
+        "Robo parcial"
+      ],
+      "items": [
+        [
+          "Responsabilidad civil",
+          "Hasta $208.000.000."
+        ],
+        [
+          "Robo e incendio total y parcial",
+          ""
+        ],
+        [
+          "Destrucción total por accidente",
+          ""
+        ],
+        [
+          "Robo de ruedas",
+          "1 rueda por año."
+        ],
+        [
+          "Auxilio mecánico y remolque",
+          "2 servicios por año."
+        ],
+        [
+          "Mercosur y países limítrofes",
+          "Extensión automática de cobertura."
+        ],
+        [
+          "Seguro de vida para el tomador",
+          "En la primera póliza con ATM."
+        ]
+      ]
+    },
+    {
+      "id": "atm-plan-c-plus",
+      "cia": "atm",
+      "cat": "Terceros completo",
+      "nombre": "C Plus",
+      "bajada": "Terceros completo con cristales, granizo y terremoto.",
+      "chips": [
+        "Granizo",
+        "Cristales",
+        "Terremoto"
+      ],
+      "items": [
+        [
+          "Responsabilidad civil",
+          "Hasta $208.000.000."
+        ],
+        [
+          "Robo e incendio total y parcial",
+          ""
+        ],
+        [
+          "Destrucción total por accidente",
+          ""
+        ],
+        [
+          "Parabrisas, luneta, cristales y cerraduras",
+          "Hasta el 5% de la suma asegurada, 1 evento por año."
+        ],
+        [
+          "Granizo",
+          "Hasta el 10% de la suma asegurada."
+        ],
+        [
+          "Daños al amparo del robo total",
+          "Hasta el 10% de la suma asegurada."
+        ],
+        [
+          "Llave, ruedas y terremoto",
+          "Llave por robo total, 1 rueda por año, terremoto."
+        ],
+        [
+          "Bonificación del saldo de póliza",
+          "100% ante pérdida total por robo o accidente."
+        ]
+      ]
+    },
+    {
+      "id": "atm-plan-c-premium",
+      "cia": "atm",
+      "cat": "Terceros completo",
+      "nombre": "C Premium",
+      "bajada": "Granizo hasta la suma asegurada, inundación y reposición a 0 km.",
+      "chips": [
+        "Granizo",
+        "Reposición 0 km",
+        "Inundación"
+      ],
+      "items": [
+        [
+          "Responsabilidad civil",
+          "Hasta $208.000.000."
+        ],
+        [
+          "Robo e incendio total y parcial",
+          ""
+        ],
+        [
+          "Destrucción total por accidente",
+          ""
+        ],
+        [
+          "Parabrisas, luneta, cristales y cerraduras",
+          "Hasta 2 eventos por año."
+        ],
+        [
+          "Granizo",
+          "Hasta la suma asegurada, 2 eventos por año."
+        ],
+        [
+          "Inundación y terremoto",
+          "Inundación hasta $500.000."
+        ],
+        [
+          "Robo de ruedas",
+          "Hasta 4 por año (2 si el auto tiene más de 10 años)."
+        ],
+        [
+          "Reposición a 0 km",
+          "Primer año, para unidades aseguradas desde 0 km."
+        ]
+      ]
+    },
+    {
+      "id": "atm-plan-c-black",
+      "cia": "atm",
+      "cat": "Terceros completo",
+      "nombre": "C Black",
+      "bajada": "Lo más completo en terceros: todo sin límite, hasta la suma asegurada.",
+      "chips": [
+        "Sin límites",
+        "Ruedas a nuevo",
+        "Reposición 0 km"
+      ],
+      "items": [
+        [
+          "Responsabilidad civil",
+          "Hasta $208.000.000."
+        ],
+        [
+          "Robo e incendio total y parcial",
+          ""
+        ],
+        [
+          "Destrucción total por accidente",
+          ""
+        ],
+        [
+          "Cristales y cerraduras sin límite",
+          "Hasta la suma asegurada, sin límite de eventos."
+        ],
+        [
+          "Granizo, inundación y terremoto",
+          "Hasta la suma asegurada."
+        ],
+        [
+          "Daños al amparo del robo total",
+          "Hasta la suma asegurada."
+        ],
+        [
+          "Ruedas a nuevo",
+          "Reposición ilimitada."
+        ],
+        [
+          "Reposición a 0 km",
+          "Primer año, para unidades aseguradas desde 0 km."
+        ]
+      ]
+    },
+    {
+      "id": "atm-todo-riesgo",
+      "cia": "atm",
+      "cat": "Todo riesgo",
+      "nombre": "Todo Riesgo",
+      "bajada": "Todo lo de C Black, más daños parciales por accidente.",
+      "chips": [
+        "Accidente parcial",
+        "Franquicia 3% o 6%"
+      ],
+      "items": [
+        [
+          "Daños parciales por accidente",
+          "Franquicia del 3% (D2) o del 6% (D3) de la suma asegurada."
+        ]
+      ],
+      "incluye": {
+        "titulo": "Incluye todo C Black",
+        "lista": [
+          "Cristales sin límite",
+          "Granizo e inundación",
+          "Ruedas a nuevo",
+          "Reposición a 0 km",
+          "Gestoría hasta $100.000",
+          "Auxilio premium",
+          "Mercosur"
+        ]
+      }
+    },
+    {
+      "id": "atm-moto-rc",
+      "cia": "atm",
+      "cat": "Motos",
+      "nombre": "Moto RC",
+      "bajada": "Responsabilidad civil para tu moto.",
+      "chips": [
+        "Mercosur"
+      ],
+      "items": [
+        [
+          "Responsabilidad civil",
+          "Hasta $208.000.000."
+        ],
+        [
+          "Mercosur y países limítrofes",
+          "Extensión automática de cobertura."
+        ],
+        [
+          "Seguro de vida para el tomador",
+          "En la primera póliza con ATM."
+        ],
+        [
+          "Auxilio mecánico y remolque",
+          "Opcional, según el plan elegido."
+        ]
+      ]
+    },
+    {
+      "id": "atm-moto-robo-clasico",
+      "cia": "atm",
+      "cat": "Motos",
+      "nombre": "Moto Robo Clásico",
+      "bajada": "Responsabilidad civil más robo e incendio total.",
+      "chips": [
+        "Robo total",
+        "Granizo"
+      ],
+      "items": [
+        [
+          "Responsabilidad civil",
+          "Hasta $208.000.000."
+        ],
+        [
+          "Robo o hurto e incendio total",
+          "Franquicia del 3%."
+        ],
+        [
+          "Granizo",
+          "Hasta el 10% de la suma asegurada, tope $40.000."
+        ],
+        [
+          "Cláusula de ajuste",
+          "Hasta 15%."
+        ],
+        [
+          "Gastos de farmacia",
+          "Hasta $10.000."
+        ],
+        [
+          "Mercosur y países limítrofes",
+          "Extensión automática de cobertura."
+        ],
+        [
+          "Auxilio mecánico y remolque",
+          "Opcional, según el plan elegido."
+        ]
+      ]
+    },
+    {
+      "id": "atm-moto-robo-premium",
+      "cia": "atm",
+      "cat": "Motos",
+      "nombre": "Moto Robo Premium",
+      "bajada": "Robo sin franquicia, incendio parcial y reposición a 0 km.",
+      "chips": [
+        "Sin franquicia",
+        "Reposición 0 km"
+      ],
+      "items": [
+        [
+          "Responsabilidad civil",
+          "Hasta $208.000.000."
+        ],
+        [
+          "Robo o hurto total sin franquicia",
+          ""
+        ],
+        [
+          "Incendio total y parcial",
+          ""
+        ],
+        [
+          "Destrucción total por accidente",
+          ""
+        ],
+        [
+          "Daños al amparo del robo total",
+          "Hasta el 10% de la suma asegurada."
+        ],
+        [
+          "Reposición a 0 km",
+          "Por robo total en los primeros 6 meses."
+        ],
+        [
+          "Granizo",
+          "Hasta $60.000."
+        ],
+        [
+          "Gestoría y farmacia",
+          "Gestoría $50.000 y farmacia $20.000."
+        ],
+        [
+          "Auxilio mecánico y remolque",
+          "Hasta 6 servicios por año."
+        ]
+      ]
+    },
+    {
+      "id": "atm-moto-black",
+      "cia": "atm",
+      "cat": "Motos",
+      "nombre": "Moto ATM Black",
+      "bajada": "Para motos de alta gama: valor de reposición y atención exclusiva.",
+      "chips": [
+        "Alta gama",
+        "Valor de reposición"
+      ],
+      "items": [
+        [
+          "Responsabilidad civil",
+          "Hasta $208.000.000."
+        ],
+        [
+          "Robo total sin franquicia, incendio y destrucción",
+          ""
+        ],
+        [
+          "Valor de reposición",
+          "Ajuste al valor de reposición hasta 6 meses después."
+        ],
+        [
+          "Reposición a 0 km",
+          "Por robo total en los primeros 12 meses."
+        ],
+        [
+          "Granizo",
+          "Hasta $150.000."
+        ],
+        [
+          "Gestoría y farmacia",
+          "Gestoría $100.000 y farmacia $50.000."
+        ],
+        [
+          "Atención exclusiva 24 h",
+          "Gestión rápida de auxilio, denuncias y documentos."
+        ]
+      ]
+    },
+    {
+      "id": "zurich-plan-a",
+      "cia": "zurich",
+      "cat": "Responsabilidad civil",
+      "nombre": "Plan A",
+      "bajada": "Responsabilidad civil con cobertura en países limítrofes.",
+      "chips": [
+        "Países limítrofes"
+      ],
+      "items": [
+        [
+          "Responsabilidad civil",
+          "Hasta $208.000.000."
+        ],
+        [
+          "Países limítrofes",
+          "Cobertura automática, sin costo ni aviso previo."
+        ],
+        [
+          "Tarjeta personal de seguros",
+          "Acredita el seguro obligatorio para circular."
+        ]
+      ]
+    },
+    {
+      "id": "zurich-plan-b",
+      "cia": "zurich",
+      "cat": "Todo total",
+      "nombre": "Plan B",
+      "bajada": "Incendio, robo y daños totales por accidente.",
+      "chips": [
+        "Accidente total",
+        "Zurihelp"
+      ],
+      "items": [
+        [
+          "Responsabilidad civil",
+          "Hasta $208.000.000."
+        ],
+        [
+          "Incendio y robo total",
+          ""
+        ],
+        [
+          "Daños totales por accidente",
+          ""
+        ],
+        [
+          "Daños por robo",
+          "Cerraduras, consola y laterales hasta $180.000; chapa hasta $220.000."
+        ],
+        [
+          "Zurihelp",
+          "Auxilio y remolque, 6 eventos por año."
+        ],
+        [
+          "Países limítrofes",
+          "Cobertura automática, sin costo ni aviso previo."
+        ],
+        [
+          "Zurich con Zurich",
+          "Si chocás con otro asegurado Zurich, también te cubre."
+        ]
+      ]
+    },
+    {
+      "id": "zurich-plan-bc",
+      "cia": "zurich",
+      "cat": "Todo total",
+      "nombre": "Plan B1 + Cristales",
+      "bajada": "Incendio y robo total, con cristales.",
+      "chips": [
+        "Cristales",
+        "Robo total"
+      ],
+      "items": [
+        [
+          "Responsabilidad civil",
+          "Hasta $208.000.000."
+        ],
+        [
+          "Incendio y robo total",
+          ""
+        ],
+        [
+          "Cristales",
+          "Hasta $145.000."
+        ],
+        [
+          "Daños por robo",
+          "Cerraduras, consola y laterales hasta $180.000; chapa hasta $220.000."
+        ],
+        [
+          "Zurihelp",
+          "Auxilio y remolque, 6 eventos por año."
+        ],
+        [
+          "Países limítrofes",
+          "Cobertura automática, sin costo ni aviso previo."
+        ],
+        [
+          "Zurich con Zurich",
+          "Si chocás con otro asegurado Zurich, también te cubre."
+        ]
+      ]
+    },
+    {
+      "id": "zurich-plan-bg",
+      "cia": "zurich",
+      "cat": "Todo total",
+      "nombre": "Plan B1 + Cristales y Granizo",
+      "bajada": "Incendio y robo total, con cristales y granizo.",
+      "chips": [
+        "Granizo",
+        "Cristales"
+      ],
+      "items": [
+        [
+          "Responsabilidad civil",
+          "Hasta $208.000.000."
+        ],
+        [
+          "Incendio y robo total",
+          ""
+        ],
+        [
+          "Cristales",
+          "Hasta $145.000."
+        ],
+        [
+          "Granizo",
+          "Daño parcial hasta $145.000."
+        ],
+        [
+          "Daños por robo",
+          "Cerraduras, consola y laterales hasta $180.000; chapa hasta $220.000."
+        ],
+        [
+          "Zurihelp",
+          "Auxilio y remolque, 6 eventos por año."
+        ],
+        [
+          "Países limítrofes",
+          "Cobertura automática, sin costo ni aviso previo."
+        ]
+      ]
+    },
+    {
+      "id": "zurich-plan-c",
+      "cia": "zurich",
+      "cat": "Terceros completo",
+      "nombre": "Plan C",
+      "bajada": "Incendio y robo total y parcial, más daños totales.",
+      "chips": [
+        "Robo parcial",
+        "Ruedas a nuevo"
+      ],
+      "items": [
+        [
+          "Responsabilidad civil",
+          "Hasta $208.000.000."
+        ],
+        [
+          "Incendio y robo total y parcial",
+          ""
+        ],
+        [
+          "Daños totales por accidente",
+          ""
+        ],
+        [
+          "Robo de ruedas",
+          "Todas, incluida la de auxilio, a nuevo."
+        ],
+        [
+          "Daños por robo",
+          "Cerraduras, consola y laterales hasta $180.000; chapa hasta $220.000."
+        ],
+        [
+          "Zurihelp",
+          "Auxilio y remolque, 6 eventos por año."
+        ],
+        [
+          "Países limítrofes",
+          "Cobertura automática, sin costo ni aviso previo."
+        ],
+        [
+          "Zurich con Zurich",
+          "Si chocás con otro asegurado Zurich, también te cubre."
+        ]
+      ]
+    },
+    {
+      "id": "zurich-plan-cl",
+      "cia": "zurich",
+      "cat": "Terceros completo",
+      "nombre": "Plan C + Cristales",
+      "bajada": "Terceros completo con cristales.",
+      "chips": [
+        "Cristales",
+        "Ruedas a nuevo"
+      ],
+      "items": [
+        [
+          "Responsabilidad civil",
+          "Hasta $208.000.000."
+        ],
+        [
+          "Incendio y robo total y parcial",
+          ""
+        ],
+        [
+          "Daños totales por accidente",
+          ""
+        ],
+        [
+          "Cristales",
+          "Hasta $145.000."
+        ],
+        [
+          "Robo de ruedas",
+          "Todas, incluida la de auxilio, a nuevo."
+        ],
+        [
+          "Daños por robo",
+          "Cerraduras, consola y laterales hasta $180.000; chapa hasta $220.000."
+        ],
+        [
+          "Zurihelp",
+          "Auxilio y remolque, 6 eventos por año."
+        ],
+        [
+          "Países limítrofes",
+          "Cobertura automática, sin costo ni aviso previo."
+        ]
+      ]
+    },
+    {
+      "id": "zurich-plan-cm",
+      "cia": "zurich",
+      "cat": "Terceros completo",
+      "nombre": "Plan C + Cristales y Granizo",
+      "bajada": "Cristales sin límite y granizo.",
+      "chips": [
+        "Cristales sin límite",
+        "Granizo"
+      ],
+      "items": [
+        [
+          "Responsabilidad civil",
+          "Hasta $208.000.000."
+        ],
+        [
+          "Incendio y robo total y parcial",
+          ""
+        ],
+        [
+          "Daños totales por accidente",
+          ""
+        ],
+        [
+          "Cristales sin límite",
+          "Hasta la suma asegurada."
+        ],
+        [
+          "Granizo",
+          "Daño parcial hasta $470.000."
+        ],
+        [
+          "Robo de ruedas",
+          "Todas, incluida la de auxilio, a nuevo."
+        ],
+        [
+          "Daños por robo",
+          "Cerraduras, consola y laterales hasta $180.000; chapa hasta $220.000."
+        ],
+        [
+          "Zurihelp",
+          "Auxilio y remolque, 6 eventos por año."
+        ]
+      ]
+    },
+    {
+      "id": "zurich-plan-cp",
+      "cia": "zurich",
+      "cat": "Terceros completo",
+      "nombre": "Plan C Premium",
+      "bajada": "Cristales sin límite y daños al amparo del robo total.",
+      "chips": [
+        "Cristales sin límite",
+        "Amparo del robo"
+      ],
+      "items": [
+        [
+          "Responsabilidad civil",
+          "Hasta $208.000.000."
+        ],
+        [
+          "Incendio y robo total y parcial",
+          ""
+        ],
+        [
+          "Daños totales por accidente",
+          ""
+        ],
+        [
+          "Cristales sin límite",
+          "Hasta la suma asegurada."
+        ],
+        [
+          "Daños al amparo del robo total",
+          ""
+        ],
+        [
+          "Robo de ruedas",
+          "Todas, incluida la de auxilio, a nuevo."
+        ],
+        [
+          "Daños por robo",
+          "Cerraduras, consola y laterales hasta $180.000; chapa hasta $220.000."
+        ],
+        [
+          "Zurihelp",
+          "Auxilio y remolque, 6 eventos por año."
+        ]
+      ]
+    },
+    {
+      "id": "zurich-plan-cpg",
+      "cia": "zurich",
+      "cat": "Terceros completo",
+      "nombre": "Plan C Premium + Granizo",
+      "bajada": "Zurich Weather: granizo, inundación y terremoto sin límite.",
+      "chips": [
+        "Zurich Weather",
+        "Granizo sin límite"
+      ],
+      "items": [
+        [
+          "Responsabilidad civil",
+          "Hasta $208.000.000."
+        ],
+        [
+          "Incendio y robo total y parcial",
+          ""
+        ],
+        [
+          "Daños totales por accidente",
+          ""
+        ],
+        [
+          "Zurich Weather",
+          "Granizo, inundación, terremoto y caída de árboles, sin límite ni franquicia."
+        ],
+        [
+          "Cristales sin límite",
+          "Hasta la suma asegurada."
+        ],
+        [
+          "Daños al amparo del robo total",
+          ""
+        ],
+        [
+          "Daños por robo sin límite",
+          "Cerraduras, consola y laterales."
+        ],
+        [
+          "Robo de ruedas",
+          "Todas, incluida la de auxilio, a nuevo."
+        ],
+        [
+          "Zurihelp",
+          "Auxilio y remolque, 6 eventos por año."
+        ]
+      ]
+    },
+    {
+      "id": "zurich-todo-riesgo",
+      "cia": "zurich",
+      "cat": "Todo riesgo",
+      "nombre": "Todo Riesgo con franquicia",
+      "bajada": "Todo riesgo con franquicia variable y Zurihelp Go sin límite.",
+      "chips": [
+        "Franquicia a elección",
+        "Zurihelp Go"
+      ],
+      "items": [
+        [
+          "Daños parciales por accidente",
+          "Franquicia del 1%, 2%, 4% o 6% del valor del vehículo. Mínimo $300.000."
+        ],
+        [
+          "Zurihelp Go",
+          "Auxilio sin límite de eventos, hasta 2.000 km y auto sustituto 30 días."
+        ]
+      ],
+      "incluye": {
+        "titulo": "Incluye todo C Premium + Granizo",
+        "lista": [
+          "Zurich Weather",
+          "Cristales sin límite",
+          "Daños por robo sin límite",
+          "Ruedas a nuevo",
+          "Amparo del robo total",
+          "Países limítrofes"
+        ]
+      }
+    },
+    {
+      "id": "zurich-taller",
+      "cia": "zurich",
+      "cat": "Todo riesgo",
+      "nombre": "Todo Riesgo Taller Zurich",
+      "bajada": "Todo riesgo con franquicia fija, reparando en talleres Zurich.",
+      "chips": [
+        "Franquicia fija",
+        "Zurihelp Go"
+      ],
+      "items": [
+        [
+          "Daños parciales por accidente",
+          "Franquicia fija de $300.000."
+        ],
+        [
+          "Zurihelp Go",
+          "Auxilio sin límite de eventos."
+        ]
+      ],
+      "incluye": {
+        "titulo": "Incluye todo C Premium + Granizo",
+        "lista": [
+          "Zurich Weather",
+          "Cristales sin límite",
+          "Daños por robo sin límite",
+          "Ruedas a nuevo",
+          "Amparo del robo total",
+          "Países limítrofes"
+        ]
+      }
+    }
+  ]
 }
