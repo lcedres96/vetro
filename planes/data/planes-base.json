@@ -342,7 +342,7 @@
         ]
       ],
       "incluye": {
-        "titulo": "Incluye todo Plan MX",
+        "titulo": "Incluye estas coberturas",
         "lista": [
           "Responsabilidad civil",
           "Incendio y robo",
@@ -374,7 +374,7 @@
         ]
       ],
       "incluye": {
-        "titulo": "Incluye todo Plan MX",
+        "titulo": "Incluye estas coberturas",
         "lista": [
           "Responsabilidad civil",
           "Incendio y robo",
@@ -705,7 +705,7 @@
         ]
       ],
       "incluye": {
-        "titulo": "Incluye todo Plan M Plus",
+        "titulo": "Incluye estas coberturas",
         "lista": [
           "Responsabilidad civil",
           "Robo e incendio",
@@ -966,7 +966,7 @@
         ]
       ],
       "incluye": {
-        "titulo": "Incluye todo Auto Premium Max",
+        "titulo": "Incluye estas coberturas",
         "lista": [
           "Reposición a 0 km",
           "Cristales sin límite",
@@ -1313,7 +1313,7 @@
         ]
       ],
       "incluye": {
-        "titulo": "Incluye todo C Black",
+        "titulo": "Incluye estas coberturas",
         "lista": [
           "Cristales sin límite",
           "Granizo e inundación",
@@ -1881,9 +1881,9 @@
         ]
       ],
       "incluye": {
-        "titulo": "Incluye todo C Premium + Granizo",
+        "titulo": "Incluye estas coberturas",
         "lista": [
-          "Zurich Weather",
+          "Granizo, inundación y terremoto",
           "Cristales sin límite",
           "Daños por robo sin límite",
           "Ruedas a nuevo",
@@ -1913,9 +1913,9 @@
         ]
       ],
       "incluye": {
-        "titulo": "Incluye todo C Premium + Granizo",
+        "titulo": "Incluye estas coberturas",
         "lista": [
-          "Zurich Weather",
+          "Granizo, inundación y terremoto",
           "Cristales sin límite",
           "Daños por robo sin límite",
           "Ruedas a nuevo",
