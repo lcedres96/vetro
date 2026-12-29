@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Cards de planes · MP Consultora Automotriz</title>
 <link rel="icon" href="assets/logos/mp-logo.png">
-<link rel="stylesheet" href="assets/card.css?v=3">
-<link rel="stylesheet" href="assets/app.css?v=3">
+<link rel="stylesheet" href="assets/card.css?v=4">
+<link rel="stylesheet" href="assets/app.css?v=4">
 <script>if(!/\/$|\.html$/.test(location.pathname))location.replace(location.pathname+'/'+location.search+location.hash);</script>
 </head>
 <body>
@@ -35,10 +35,31 @@
       </div>
     </div>
     <div class="box">
-      <div class="eyb">2 · Cliente</div>
+      <div class="eyb">2 · Cliente y precio</div>
       <label for="cliente">Nombre del cliente <span style="font-weight:400">(opcional)</span></label>
       <input id="cliente" class="campo" maxlength="60" placeholder="Ej.: Juan Pérez" autocomplete="off">
-      <div class="ayuda">Aparece en la card como “Propuesta para…”. No se guarda en el catálogo.</div>
+      <div class="fila precio-fila">
+        <div><label for="precio">Precio <span style="font-weight:400">(opcional)</span></label>
+          <input id="precio" class="campo" maxlength="24" placeholder="Ej.: 45000" autocomplete="off" inputmode="text"></div>
+        <div><label for="precioAcl">Aclaración</label>
+          <input id="precioAcl" class="campo" maxlength="40" value="por mes" autocomplete="off"></div>
+      </div>
+      <div class="ayuda">El nombre y el precio aparecen en la card que se envía. No se guardan en el catálogo.</div>
+    </div>
+    <div class="box">
+      <div class="eyb">Varios planes al mismo cliente</div>
+      <div class="ayuda" style="margin:0 0 12px">Agregá los planes que quieras (cada uno con su precio) y mandalos juntos: un solo link y un solo PDF.</div>
+      <div class="prop" id="listaProp"></div>
+      <div class="fila" style="margin-top:10px">
+        <button class="btn chico" id="btnAgregarProp" type="button">＋ Agregar este plan</button>
+        <button class="btn chico" id="btnVaciarProp" type="button" hidden>Vaciar</button>
+      </div>
+      <div class="acciones prop-acc" id="accProp" hidden>
+        <button class="btn" id="btnPropCopiar" type="button">Copiar link</button>
+        <button class="btn wa" id="btnPropWa" type="button">Enviar link</button>
+        <button class="btn pri" id="btnPropPdf" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>PDF con todos</button>
+        <button class="btn" id="btnPropCompartir" type="button" hidden>Compartir PDF</button>
+      </div>
     </div>
   </section>
 
@@ -91,8 +112,8 @@
 </main>
 <div class="cargando" id="cargando">Cargando…</div>
 
-<script src="assets/card.js?v=3"></script>
-<script src="assets/comun.js?v=3"></script>
-<script src="assets/panel.js?v=3"></script>
+<script src="assets/card.js?v=4"></script>
+<script src="assets/comun.js?v=4"></script>
+<script src="assets/panel.js?v=4"></script>
 </body>
 </html>

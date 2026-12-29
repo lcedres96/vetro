@@ -118,3 +118,14 @@ select.campo{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmln
 .vfila:last-child{border-bottom:0}
 .vfila span{display:block;font-size:12.5px;color:var(--gris2)}
 @media (max-width:700px){ .top .tit{display:none} }
+.precio-fila{margin-top:2px}
+.prop{display:flex;flex-direction:column;gap:8px}
+.prop:empty{display:none}
+.pfila{display:flex;align-items:center;gap:8px;border:1px solid var(--linea);border-radius:12px;padding:8px 8px 8px 12px;background:var(--suave)}
+.pfila .txt{flex:1;min-width:0}
+.pfila b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pfila span{display:block;font-size:12.5px;color:var(--gris2)}
+.pfila .ico{flex:none}
+.prop-acc{margin-top:14px}
+.cliente .cards{width:100%;max-width:560px;display:flex;flex-direction:column;gap:20px}
+.cliente .cards .marco{width:100%}

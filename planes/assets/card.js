@@ -1,4 +1,4 @@
-/* Dibuja la card de un plan (1080×1350) dentro de un elemento. Uso: await MPCard.render(el, plan, cia, {cliente, base}) */
+/* Dibuja la card de un plan (1080×1350) dentro de un elemento. Uso: await MPCard.render(el, plan, cia, {cliente, precio:{monto,acl}, base}) */
 (function(){
   const CK='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg>';
   const STAR='<svg viewBox="0 0 24 24" fill="#0000FF"><path d="M12 2.5l2.6 6.2 6.7.5-5.1 4.4 1.6 6.5L12 16.6 6.2 20.1l1.6-6.5L2.7 9.2l6.7-.5z"/></svg>';
@@ -15,6 +15,7 @@
     const base=o.base||'';
     const logo=cia.logo?`<img src="${esc(url(cia.logo,base))}" alt="${esc(cia.nombre)}" style="max-height:${+cia.alto||110}px">`:`<span class="sinlogo">${esc(cia.nombre)}</span>`;
     const cliente=(o.cliente||'').trim();
+    const pr=o.precio&&String(o.precio.monto||'').trim()?o.precio:null;
     const items=(p.items||[]).filter(it=>it&&String(it[0]||'').trim());
     const dos=items.length>6;
     let panel='';
@@ -26,6 +27,7 @@
       <header><div class="cia">${logo}</div>${cliente?`<div class="para"><span>Propuesta para</span><b>${esc(cliente)}</b></div>`:''}</header>
       <div class="esp0"></div>
       <div class="head"><div class="eyebrow">${esc(p.cat||'')}</div><h1>${esc(p.nombre||'')}</h1><div class="bajada">${esc(p.bajada||'')}</div>
+        ${pr?`<div class="precio"><b>${esc(pr.monto)}</b>${String(pr.acl||'').trim()?`<span>${esc(pr.acl)}</span>`:''}</div>`:''}
         <div class="chips">${(p.chips||[]).filter(c=>String(c).trim()).map(c=>`<span class="chip">${STAR}${esc(c)}</span>`).join('')}</div></div>
       <div class="esp"></div>
       <div class="panel">${panel}</div>
@@ -37,6 +39,8 @@
     // título: achicar si no entra en el ancho
     const h1=card.querySelector('h1'); let fs=118; h1.style.fontSize=fs+'px';
     while(h1.scrollWidth>936&&fs>56){fs-=2;h1.style.fontSize=fs+'px';}
+    // precio largo: achicar hasta que entre en el ancho
+    const prEl=card.querySelector('.precio'); if(prEl){ const b=prEl.querySelector('b'); let f=54; while(prEl.offsetWidth>936&&f>30){f-=2;b.style.fontSize=f+'px';} }
     // nombre del cliente largo
     const pb=card.querySelector('.para b'); if(pb){let f=30;while(pb.scrollHeight>pb.clientHeight+1&&f>20){f-=1;pb.style.fontSize=f+'px';}}
     // lista: la escala más grande que entre (máx. 1.3); si no entra, se ocultan los destacados

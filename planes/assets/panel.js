@@ -22,6 +22,8 @@
   const cia=()=>S.cat.companias[S.borrador?S.borrador.cia:S.ciaId];
   const planesDe=id=>S.cat.planes.filter(p=>p.cia===id);
   const cliente=()=>$('cliente').value.trim();
+  const precio=()=>{ const m=MP.fmtPrecio($('precio').value); return m?{monto:m,acl:$('precioAcl').value.trim()}:null; };
+  const firmaPrecio=pr=>pr?pr.monto+'|'+pr.acl:'';
 
   // ---------- selects
   function llenarCias(){
@@ -112,7 +114,7 @@
   async function dibujarPrevia(){
     const t=++turno; const tmp=document.createElement('div'); tmp.style.cssText='position:fixed;left:-20000px;top:0;width:1080px;height:1350px';
     document.body.appendChild(tmp);
-    const r=await MPCard.render(tmp,normalizar(S.borrador),cia(),{cliente:cliente(),base:MP.base});
+    const r=await MPCard.render(tmp,normalizar(S.borrador),cia(),{cliente:cliente(),precio:precio(),base:MP.base});
     if(t===turno){ $('escala').replaceChildren(...tmp.childNodes); avisoTamano(r); }
     tmp.remove();
   }
@@ -290,7 +292,7 @@
   // ---------- enviar
   const linkActual=()=>{
     const guardado=!!S.planId&&!sucio(), orig=guardado&&S.cat.planes.find(p=>p.id===S.planId);
-    return MP.armarLink(normalizar(S.borrador),{guardado,cliente:cliente(),version:orig&&orig.v});
+    return MP.armarLink(normalizar(S.borrador),{guardado,cliente:cliente(),version:orig&&orig.v,precio:precio()});
   };
   async function copiar(){
     const l=linkActual();
@@ -303,9 +305,9 @@
     window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank','noopener');
   }
   async function generarPDF(){
-    const p=normalizar(S.borrador), clave=firma(p)+'|'+cliente();
+    const p=normalizar(S.borrador), clave=firma(p)+'|'+cliente()+'|'+firmaPrecio(precio());
     if(S.pdf&&S.pdf.clave===clave) return S.pdf;
-    const blob=await MP.crearPDF(p,cia(),cliente());
+    const blob=await MP.crearPDF(p,cia(),cliente(),precio());
     S.pdf={clave,blob,nombre:MP.nombreArchivo(p,cia(),cliente())}; return S.pdf;
   }
   async function conBoton(b,fn){ const t=b.innerHTML; b.disabled=true; b.lastChild.textContent='Generando…'; try{await fn();}catch(e){ if(e&&e.name!=='AbortError'){console.error(e);MP.aviso('No se pudo generar el PDF.');} } finally{ b.innerHTML=t; b.disabled=false; } }
@@ -320,6 +322,72 @@
     }
   }); }
 
+  // ---------- propuesta: varios planes (cada uno con su precio) para el mismo cliente
+  let prop=[]; try{prop=JSON.parse(sessionStorage.getItem('mpProp')||'[]');}catch(e){prop=[];}
+  let propPdf=null;
+  const guardarProp=()=>{ propPdf=null; try{sessionStorage.setItem('mpProp',JSON.stringify(prop));}catch(e){} dibujarProp(); };
+  function dibujarProp(){
+    const c=$('listaProp'); c.innerHTML='';
+    prop.forEach((x,i)=>{
+      const ci=S.cat&&S.cat.companias[x.plan.cia]||{nombre:''};
+      const d=document.createElement('div'); d.className='pfila';
+      d.innerHTML=`<div class="txt"><b></b><span></span></div>
+        <button class="ico" data-a="arriba" title="Subir" aria-label="Subir" ${i===0?'disabled':''}>${ICO.arriba}</button>
+        <button class="ico" data-a="abajo" title="Bajar" aria-label="Bajar" ${i===prop.length-1?'disabled':''}>${ICO.abajo}</button>
+        <button class="ico" data-a="quitar" title="Quitar" aria-label="Quitar">${ICO.quitar}</button>`;
+      d.querySelector('b').textContent=`${i+1}. ${x.plan.nombre} · ${ci.nombre}`;
+      d.querySelector('span').textContent=x.precio?`${x.precio.monto}${x.precio.acl?' '+x.precio.acl:''}`:'Sin precio'+(x.guardado?'':' · con cambios sin guardar');
+      d.querySelectorAll('.ico').forEach(b=>b.addEventListener('click',()=>{
+        const a=b.dataset.a;
+        if(a==='quitar') prop.splice(i,1); else{const j=a==='arriba'?i-1:i+1;[prop[i],prop[j]]=[prop[j],prop[i]];}
+        guardarProp();
+      }));
+      c.appendChild(d);
+    });
+    const hay=prop.length>0;
+    $('accProp').hidden=!hay; $('btnVaciarProp').hidden=!hay;
+    $('btnAgregarProp').disabled=prop.length>=10;
+    $('btnPropPdf').lastChild.textContent=hay?`PDF con ${prop.length===1?'el plan':'los '+prop.length}`:'PDF con todos';
+    if(MP.puedeCompartirArchivos()) $('btnPropCompartir').hidden=!hay;
+  }
+  function agregarProp(){
+    leerForm(); const p=normalizar(S.borrador);
+    if(!p.nombre){MP.aviso('Falta el nombre del plan.');return;}
+    const guardado=!!S.planId&&!sucio(), orig=guardado&&S.cat.planes.find(x=>x.id===S.planId);
+    const x={plan:p,guardado,version:orig?orig.v:'',precio:precio()};
+    if(prop.some(y=>firma(y.plan)===firma(p)&&firmaPrecio(y.precio)===firmaPrecio(x.precio))){MP.aviso('Ese plan ya está en la propuesta.');return;}
+    prop.push(x); guardarProp();
+    $('precio').value=''; cambio();
+    MP.aviso(`${p.nombre} agregado (${prop.length} ${prop.length===1?'plan':'planes'}). Elegí otro y agregalo.`);
+  }
+  const linkProp=()=>MP.armarLinkVarios(prop,cliente());
+  async function copiarProp(){
+    const l=linkProp();
+    try{ await navigator.clipboard.writeText(l); MP.aviso('Link de la propuesta copiado.'); }
+    catch(e){ await MP.ventana({titulo:'Link de la propuesta',html:`<textarea class="campo" rows="4" readonly>${MPCard.esc(l)}</textarea>`,botones:[{id:'ok',txt:'Listo',cls:'pri'}]}); }
+  }
+  function whatsappProp(){
+    const c=cliente().split(/\s+/)[0];
+    const nombres=prop.map(x=>x.plan.nombre+' ('+((S.cat.companias[x.plan.cia]||{}).nombre||'')+')');
+    const txt=`¡Hola${c?' '+c:''}! Te comparto ${prop.length===1?'el plan':'los planes'} que te propongo: ${nombres.join(', ')}. Los podés ver acá: ${linkProp()}`;
+    window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank','noopener');
+  }
+  async function generarPDFProp(){
+    const clave=JSON.stringify(prop)+'|'+cliente();
+    if(propPdf&&propPdf.clave===clave) return propPdf;
+    const lista=prop.map(x=>({plan:x.plan,cia:S.cat.companias[x.plan.cia]||{nombre:''},precio:x.precio}));
+    const blob=await MP.crearPDFVarios(lista,cliente());
+    propPdf={clave,blob,nombre:prop.length===1?MP.nombreArchivo(lista[0].plan,lista[0].cia,cliente()):MP.nombreArchivoVarios(prop.length,cliente())};
+    return propPdf;
+  }
+  function pdfProp(){ return conBoton($('btnPropPdf'),async()=>{ const r=await generarPDFProp(); MP.descargar(r.blob,r.nombre); MP.aviso('PDF descargado.'); }); }
+  function compartirProp(){ return conBoton($('btnPropCompartir'),async()=>{
+    const r=await generarPDFProp();
+    try{ await MP.compartir(r.blob,r.nombre); }
+    catch(e){ if(e.name!=='NotAllowedError') throw e;
+      await MP.ventana({titulo:'El PDF está listo',botones:[{id:'no',txt:'Cerrar'},{id:'ok',txt:'Compartir',cls:'pri',antes:()=>MP.compartir(r.blob,r.nombre).catch(err=>{if(err.name!=='AbortError')throw err;})}]}); }
+  }); }
+
   // ---------- inicio
   async function iniciar(){
     const {cat,api}=await MP.cargarCatalogo(); S.cat=cat; S.api=api;
@@ -331,6 +399,7 @@
     $('btnCopia').hidden=!api; $('btnVersiones').hidden=!api;
     MP.precargarLibs();
     if($('btnCompartir')&&MP.puedeCompartirArchivos()) $('btnCompartir').hidden=false;
+    dibujarProp();
     ajustar(); new ResizeObserver(ajustar).observe(document.querySelector('.prev')); addEventListener('resize',ajustar);
   }
 
@@ -375,7 +444,12 @@
   document.querySelectorAll('.fChip').forEach(el=>el.addEventListener('input',()=>{leerForm();cambio();}));
   $('fIncluye').addEventListener('change',()=>{ $('bloqueIncluye').hidden=!$('fIncluye').checked; leerForm(); cambio(); });
   $('btnAgregar').onclick=()=>{ S.borrador.items.push(['','']); dibujarCoberturas(); cambio(); const ins=$('coberturas').querySelectorAll('.cob input[data-k="0"]'); ins[ins.length-1].focus(); };
-  $('cliente').addEventListener('input',cambio);
+  $('cliente').addEventListener('input',()=>{cambio();propPdf=null;});
+  $('precio').addEventListener('input',cambio); $('precioAcl').addEventListener('input',cambio);
+  $('precio').addEventListener('blur',()=>{ const m=MP.fmtPrecio($('precio').value); if(m!==$('precio').value.trim()) $('precio').value=m; });
+  $('btnAgregarProp').onclick=agregarProp;
+  $('btnVaciarProp').onclick=()=>{ prop=[]; guardarProp(); };
+  $('btnPropCopiar').onclick=copiarProp; $('btnPropWa').onclick=whatsappProp; $('btnPropPdf').onclick=pdfProp; $('btnPropCompartir').onclick=compartirProp;
   $('btnGuardar').onclick=guardar; $('btnBorrar').onclick=borrar; $('btnDescartar').onclick=descartar;
   $('btnCopia').onclick=descargarCopia; $('btnVersiones').onclick=versiones;
   $('btnCopiar').onclick=copiar; $('btnWa').onclick=whatsapp; $('btnPdf').onclick=pdf; $('btnCompartir').onclick=compartirPDF;

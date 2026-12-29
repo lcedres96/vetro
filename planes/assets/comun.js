@@ -32,19 +32,44 @@
   // ---- links: #p=<id>&v=<versión> si el plan está guardado; #d=<datos> si tiene cambios sin guardar. &c=<cliente>
   const b64=s=>{const b=new TextEncoder().encode(s);let t='';for(let i=0;i<b.length;i+=0x8000)t+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(t).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');};
   const deb64=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const t=atob(s);const b=new Uint8Array(t.length);for(let i=0;i<t.length;i++)b[i]=t.charCodeAt(i);return new TextDecoder().decode(b);};
-  MP.armarLink=function(plan,{guardado,cliente,version}){
-    const u=new URL('ver/',location.href.split('#')[0].split('?')[0].replace(/[^/]*$/,''));
+  // precio: {monto:'$ 45.000', acl:'por mes'}. Va en el link, no en el catálogo. &pr=<monto>&pa=<aclaración>
+  // varios planes: #ps=<lista>, cada uno {p,v} (guardado) o {d} (con cambios), más pr/pa
+  const urlVer=()=>new URL('ver/',location.href.split('#')[0].split('?')[0].replace(/[^/]*$/,'')).href;
+  const sinIds=plan=>{const {id,v,...resto}=plan;return resto;};
+  MP.armarLink=function(plan,{guardado,cliente,version,precio}){
     const h=new URLSearchParams();
     if(guardado&&plan.id){ h.set('p',plan.id); if(version) h.set('v',version); }
-    else{const {id,v,...resto}=plan;h.set('d',b64(JSON.stringify(resto)));}
+    else h.set('d',b64(JSON.stringify(sinIds(plan))));
+    if(precio&&precio.monto){ h.set('pr',precio.monto); if(precio.acl) h.set('pa',precio.acl); }
     if(cliente&&cliente.trim()) h.set('c',cliente.trim());
-    return u.href+'#'+h.toString();
+    return urlVer()+'#'+h.toString();
+  };
+  MP.armarLinkVarios=function(lista,cliente){
+    const ps=lista.map(x=>{
+      const o=x.guardado&&x.plan.id?{p:x.plan.id,v:x.version||''}:{d:sinIds(x.plan)};
+      if(x.precio&&x.precio.monto){ o.pr=x.precio.monto; if(x.precio.acl) o.pa=x.precio.acl; }
+      return o;
+    });
+    const h=new URLSearchParams(); h.set('ps',b64(JSON.stringify(ps)));
+    if(cliente&&cliente.trim()) h.set('c',cliente.trim());
+    return urlVer()+'#'+h.toString();
   };
   MP.leerLink=function(){
     const h=new URLSearchParams(location.hash.slice(1));
-    let plan=null,error=null;
+    let plan=null,error=null,varios=null;
     if(h.get('d')){try{plan=JSON.parse(deb64(h.get('d')));}catch(e){error='El link está incompleto o dañado.';}}
-    return {id:h.get('p'),v:h.get('v')||'',plan,error,cliente:h.get('c')||''};
+    if(h.get('ps')){
+      try{ varios=JSON.parse(deb64(h.get('ps'))); if(!Array.isArray(varios)||!varios.length) throw 0;
+        varios=varios.map(x=>({id:x.p||null,v:x.v||'',plan:x.d||null,precio:{monto:x.pr||'',acl:x.pa||''}})); }
+      catch(e){ varios=null; error='El link está incompleto o dañado.'; }
+    }
+    return {id:h.get('p'),v:h.get('v')||'',plan,error,varios,cliente:h.get('c')||'',precio:{monto:h.get('pr')||'',acl:h.get('pa')||''}};
+  };
+  // "45000" o "45.000" → "$ 45.000"; cualquier otro texto queda como se escribió
+  MP.fmtPrecio=function(s){
+    s=String(s||'').trim(); if(!s) return '';
+    if(/^\$?\s*\d[\d.]*$/.test(s)){ const n=s.replace(/\D/g,''); return '$ '+Number(n).toLocaleString('es-AR'); }
+    return s;
   };
 
   // ---- PDF de la card
@@ -70,24 +95,32 @@
     return libs;
   };
   MP.precargarLibs=function(){ const f=()=>MP.cargarLibs().catch(()=>{}); window.requestIdleCallback?requestIdleCallback(f,{timeout:2500}):setTimeout(f,1200); };
-  MP.crearPDF=async function(plan,cia,cliente){
+  MP.nombreArchivoVarios=(n,cliente)=>['MP','Propuesta '+n+' planes',cliente].filter(x=>x&&String(x).trim()).join(' - ').replace(/[\\/:*?"<>|]+/g,'').slice(0,120)+'.pdf';
+  // un PDF con una página por plan. lista: [{plan,cia,precio}]
+  MP.crearPDFVarios=async function(lista,cliente){
     await MP.cargarLibs();
-    const host=document.createElement('div');
-    host.style.cssText='position:fixed;left:-20000px;top:0;width:1080px;height:1350px;pointer-events:none';
-    document.body.appendChild(host);
-    try{
-      await MPCard.render(host,plan,cia,{cliente,base:MP.base});
-      const nodo=host.firstElementChild;
-      const op={pixelRatio:2,width:1080,height:1350,backgroundColor:'#ffffff',onClone:MP.soltarAlturas};
-      let lienzo=await htmlToImage.toCanvas(nodo,op);
-      if(esSafari) lienzo=await htmlToImage.toCanvas(nodo,op); // Safari a veces omite imágenes en la primera pasada
-      const {jsPDF}=window.jspdf;
-      const pdf=new jsPDF({orientation:'portrait',unit:'pt',format:[810,1012.5],compress:true});
-      pdf.setProperties({title:`${plan.nombre} · ${cia?cia.nombre:''}`,author:'MP Consultora Automotriz',creator:'mundoplan.com.ar'});
-      pdf.addImage(lienzo.toDataURL('image/jpeg',0.92),'JPEG',0,0,810,1012.5,undefined,'FAST');
-      return pdf.output('blob');
-    } finally { host.remove(); }
+    const {jsPDF}=window.jspdf;
+    const pdf=new jsPDF({orientation:'portrait',unit:'pt',format:[810,1012.5],compress:true});
+    const titulo=lista.length===1?`${lista[0].plan.nombre} · ${lista[0].cia?lista[0].cia.nombre:''}`:'Propuesta de planes'+(cliente?' · '+cliente:'');
+    pdf.setProperties({title:titulo,author:'MP Consultora Automotriz',creator:'mundoplan.com.ar'});
+    for(let i=0;i<lista.length;i++){
+      const {plan,cia,precio}=lista[i];
+      const host=document.createElement('div');
+      host.style.cssText='position:fixed;left:-20000px;top:0;width:1080px;height:1350px;pointer-events:none';
+      document.body.appendChild(host);
+      try{
+        await MPCard.render(host,plan,cia,{cliente,precio,base:MP.base});
+        const nodo=host.firstElementChild;
+        const op={pixelRatio:2,width:1080,height:1350,backgroundColor:'#ffffff',onClone:MP.soltarAlturas};
+        let lienzo=await htmlToImage.toCanvas(nodo,op);
+        if(esSafari) lienzo=await htmlToImage.toCanvas(nodo,op); // Safari a veces omite imágenes en la primera pasada
+        if(i) pdf.addPage([810,1012.5],'portrait');
+        pdf.addImage(lienzo.toDataURL('image/jpeg',0.92),'JPEG',0,0,810,1012.5,undefined,'FAST');
+      } finally { host.remove(); }
+    }
+    return pdf.output('blob');
   };
+  MP.crearPDF=(plan,cia,cliente,precio)=>MP.crearPDFVarios([{plan,cia,precio}],cliente);
   MP.descargar=function(blob,nombre){
     const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=nombre;a.rel='noopener';a.style.display='none';document.body.appendChild(a);a.click();
     setTimeout(()=>{a.remove();URL.revokeObjectURL(u);},30000);
