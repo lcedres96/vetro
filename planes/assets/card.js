@@ -16,6 +16,7 @@
     const logo=cia.logo?`<img src="${esc(url(cia.logo,base))}" alt="${esc(cia.nombre)}" style="max-height:${+cia.alto||110}px">`:`<span class="sinlogo">${esc(cia.nombre)}</span>`;
     const cliente=(o.cliente||'').trim();
     const pr=o.precio&&String(o.precio.monto||'').trim()?o.precio:null;
+    const fr=o.precio&&String(o.precio.fr||'').trim();
     const items=(p.items||[]).filter(it=>it&&String(it[0]||'').trim());
     const dos=items.length>6;
     let panel='';
@@ -27,7 +28,7 @@
       <header><div class="cia">${logo}</div>${cliente?`<div class="para"><span>Propuesta para</span><b>${esc(cliente)}</b></div>`:''}</header>
       <div class="esp0"></div>
       <div class="head"><div class="eyebrow">${esc(p.cat||'')}</div><h1>${esc(p.nombre||'')}</h1><div class="bajada">${esc(p.bajada||'')}</div>
-        ${pr?`<div class="precio"><b>${esc(pr.monto)}</b>${String(pr.acl||'').trim()?`<span>${esc(pr.acl)}</span>`:''}</div>`:''}
+        ${pr||fr?`<div class="valores">${pr?`<div class="precio"><b>${esc(pr.monto)}</b>${String(pr.acl||'').trim()?`<span>${esc(pr.acl)}</span>`:''}</div>`:''}${fr?`<div class="franq"><span>Franquicia</span><b>${esc(fr)}</b></div>`:''}</div>`:''}
         <div class="chips">${(p.chips||[]).filter(c=>String(c).trim()).map(c=>`<span class="chip">${STAR}${esc(c)}</span>`).join('')}</div></div>
       <div class="esp"></div>
       <div class="panel">${panel}</div>
@@ -41,6 +42,7 @@
     while(h1.scrollWidth>936&&fs>56){fs-=2;h1.style.fontSize=fs+'px';}
     // precio largo: achicar hasta que entre en el ancho
     const prEl=card.querySelector('.precio'); if(prEl){ const b=prEl.querySelector('b'); let f=54; while(prEl.offsetWidth>936&&f>30){f-=2;b.style.fontSize=f+'px';} }
+    const frEl=card.querySelector('.franq'); if(frEl){ const b=frEl.querySelector('b'); let f=34; while(frEl.offsetWidth>936&&f>22){f-=2;b.style.fontSize=f+'px';} }
     // nombre del cliente largo
     const pb=card.querySelector('.para b'); if(pb){let f=30;while(pb.scrollHeight>pb.clientHeight+1&&f>20){f-=1;pb.style.fontSize=f+'px';}}
     // lista: la escala más grande que entre (máx. 1.3); si no entra, se ocultan los destacados

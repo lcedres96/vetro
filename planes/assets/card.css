@@ -50,6 +50,10 @@
 .mpc .fd{text-align:right}
 .mpc .web{font-weight:700;font-size:26px;color:var(--azul);letter-spacing:.02em}
 .mpc .legal{font-size:17px;color:#8A90A6;margin-top:6px;line-height:1.35}
-.mpc .precio{display:inline-flex;align-items:baseline;gap:14px;margin-top:26px;background:var(--azul);color:#fff;border-radius:22px;padding:14px 30px 16px}
+.mpc .valores{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin-top:26px}
+.mpc .franq{display:inline-flex;align-items:baseline;gap:12px;border:3px solid var(--azul);color:var(--azul);border-radius:22px;padding:12px 26px 14px}
+.mpc .franq span{font-weight:600;font-size:24px}
+.mpc .franq b{font-family:'Comfortaa',sans-serif;font-weight:700;font-size:34px;line-height:1.1;white-space:nowrap}
+.mpc .precio{display:inline-flex;align-items:baseline;gap:14px;background:var(--azul);color:#fff;border-radius:22px;padding:14px 30px 16px}
 .mpc .precio b{font-family:'Comfortaa',sans-serif;font-weight:700;font-size:54px;line-height:1.1;white-space:nowrap}
 .mpc .precio span{font-weight:600;font-size:26px;opacity:.9}

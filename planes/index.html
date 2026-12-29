@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Cards de planes · MP Consultora Automotriz</title>
 <link rel="icon" href="assets/logos/mp-logo.png">
-<link rel="stylesheet" href="assets/card.css?v=5">
-<link rel="stylesheet" href="assets/app.css?v=5">
+<link rel="stylesheet" href="assets/card.css?v=6">
+<link rel="stylesheet" href="assets/app.css?v=6">
 <script>if(!/\/$|\.html$/.test(location.pathname))location.replace(location.pathname+'/'+location.search+location.hash);</script>
 </head>
 <body>
@@ -44,7 +44,11 @@
         <div><label for="precioAcl">Aclaración</label>
           <input id="precioAcl" class="campo" maxlength="40" value="por mes" autocomplete="off"></div>
       </div>
-      <div class="ayuda">El nombre y el precio aparecen en la card y en el PDF. No se guardan en el catálogo.</div>
+      <div id="filaFranq" hidden>
+        <label for="franq">Franquicia <span style="font-weight:400">(todo riesgo, opcional)</span></label>
+        <input id="franq" class="campo" maxlength="40" placeholder="Ej.: 500000 o 4% de la suma asegurada" autocomplete="off">
+      </div>
+      <div class="ayuda">El nombre, el precio y la franquicia aparecen en la card y en el PDF. No se guardan en el catálogo.</div>
     </div>
     <div class="box">
       <div class="eyb">Varios planes al mismo cliente</div>
@@ -108,8 +112,8 @@
 </main>
 <div class="cargando" id="cargando">Cargando…</div>
 
-<script src="assets/card.js?v=5"></script>
-<script src="assets/comun.js?v=5"></script>
-<script src="assets/panel.js?v=5"></script>
+<script src="assets/card.js?v=6"></script>
+<script src="assets/comun.js?v=6"></script>
+<script src="assets/panel.js?v=6"></script>
 </body>
 </html>

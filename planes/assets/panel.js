@@ -22,8 +22,13 @@
   const cia=()=>S.cat.companias[S.borrador?S.borrador.cia:S.ciaId];
   const planesDe=id=>S.cat.planes.filter(p=>p.cia===id);
   const cliente=()=>$('cliente').value.trim();
-  const precio=()=>{ const m=MP.fmtPrecio($('precio').value); return m?{monto:m,acl:$('precioAcl').value.trim()}:null; };
-  const firmaPrecio=pr=>pr?pr.monto+'|'+pr.acl:'';
+  // franquicia: solo para planes todo riesgo (no los "sin franquicia")
+  const esTR=p=>{ const t=[p.cat,p.nombre,p.bajada].join(' '); return /todo\s*riesgo/i.test(t)&&!/sin\s+franquicia/i.test(t); };
+  const precio=()=>{ const m=MP.fmtPrecio($('precio').value);
+    const fr=!$('filaFranq').hidden?MP.fmtPrecio($('franq').value):'';
+    return m||fr?{monto:m,acl:m?$('precioAcl').value.trim():'',fr}:null; };
+  const firmaPrecio=pr=>pr?pr.monto+'|'+pr.acl+'|'+(pr.fr||''):'';
+  const textoPrecio=pr=>[pr.monto?pr.monto+(pr.acl?' '+pr.acl:''):'',pr.fr?'franquicia '+pr.fr:''].filter(Boolean).join(' · ');
 
   // ---------- selects
   function llenarCias(){
@@ -112,6 +117,7 @@
   let tRender=null, turno=0;
   function cambio(){ S.pdf=null; actualizarEstado(); clearTimeout(tRender); tRender=setTimeout(dibujarPrevia,120); }
   async function dibujarPrevia(){
+    $('filaFranq').hidden=!esTR(normalizar(S.borrador));
     const t=++turno; const tmp=document.createElement('div'); tmp.style.cssText='position:fixed;left:-20000px;top:0;width:1080px;height:1350px';
     document.body.appendChild(tmp);
     const r=await MPCard.render(tmp,normalizar(S.borrador),cia(),{cliente:cliente(),precio:precio(),base:MP.base});
@@ -322,7 +328,7 @@
         <button class="ico" data-a="abajo" title="Bajar" aria-label="Bajar" ${i===prop.length-1?'disabled':''}>${ICO.abajo}</button>
         <button class="ico" data-a="quitar" title="Quitar" aria-label="Quitar">${ICO.quitar}</button>`;
       d.querySelector('b').textContent=`${i+1}. ${x.plan.nombre} · ${ci.nombre}`;
-      d.querySelector('span').textContent=x.precio?`${x.precio.monto}${x.precio.acl?' '+x.precio.acl:''}`:'Sin precio'+(x.guardado?'':' · con cambios sin guardar');
+      d.querySelector('span').textContent=x.precio?textoPrecio(x.precio):'Sin precio'+(x.guardado?'':' · con cambios sin guardar');
       d.querySelectorAll('.ico').forEach(b=>b.addEventListener('click',()=>{
         const a=b.dataset.a;
         if(a==='quitar') prop.splice(i,1); else{const j=a==='arriba'?i-1:i+1;[prop[i],prop[j]]=[prop[j],prop[i]];}
@@ -343,7 +349,7 @@
     const x={plan:p,guardado,version:orig?orig.v:'',precio:precio()};
     if(prop.some(y=>firma(y.plan)===firma(p)&&firmaPrecio(y.precio)===firmaPrecio(x.precio))){MP.aviso('Ese plan ya está en la propuesta.');return;}
     prop.push(x); guardarProp();
-    $('precio').value=''; cambio();
+    $('precio').value=''; $('franq').value=''; cambio();
     MP.aviso(`${p.nombre} agregado (${prop.length} ${prop.length===1?'plan':'planes'}). Elegí otro y agregalo.`);
   }
   async function generarPDFProp(){
@@ -419,7 +425,8 @@
   $('fIncluye').addEventListener('change',()=>{ $('bloqueIncluye').hidden=!$('fIncluye').checked; leerForm(); cambio(); });
   $('btnAgregar').onclick=()=>{ S.borrador.items.push(['','']); dibujarCoberturas(); cambio(); const ins=$('coberturas').querySelectorAll('.cob input[data-k="0"]'); ins[ins.length-1].focus(); };
   $('cliente').addEventListener('input',()=>{cambio();propPdf=null;});
-  $('precio').addEventListener('input',cambio); $('precioAcl').addEventListener('input',cambio);
+  $('precio').addEventListener('input',cambio); $('precioAcl').addEventListener('input',cambio); $('franq').addEventListener('input',cambio);
+  $('franq').addEventListener('blur',()=>{ const m=MP.fmtPrecio($('franq').value); if(m!==$('franq').value.trim()) $('franq').value=m; });
   $('precio').addEventListener('blur',()=>{ const m=MP.fmtPrecio($('precio').value); if(m!==$('precio').value.trim()) $('precio').value=m; });
   $('btnAgregarProp').onclick=agregarProp;
   $('btnVaciarProp').onclick=()=>{ prop=[]; guardarProp(); };
