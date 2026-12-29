@@ -1,0 +1,689 @@
+{
+ "version": 1,
+ "actualizado": "2026-12-28",
+ "companias": {
+  "rivadavia": {
+   "nombre": "Seguros Rivadavia",
+   "logo": "assets/logos/rivadavia.png",
+   "alto": 110
+  },
+  "mercantil": {
+   "nombre": "La Mercantil Andina",
+   "logo": "assets/logos/mercantil.png",
+   "alto": 110
+  },
+  "sancor": {
+   "nombre": "Sancor Seguros",
+   "alto": 94,
+   "logo": "assets/logos/sancor.png"
+  }
+ },
+ "planes": [
+  {
+   "id": "rivadavia-plan-a",
+   "cia": "rivadavia",
+   "cat": "Responsabilidad civil",
+   "nombre": "Plan A",
+   "bajada": "Lo esencial para circular: responsabilidad civil.",
+   "chips": [],
+   "items": [
+    [
+     "Daños a terceros",
+     "Lesiones, muerte o daños a cosas de personas que no viajan en tu vehículo."
+    ],
+    [
+     "Personas transportadas",
+     "Lesiones o muerte de quienes viajan en tu vehículo."
+    ]
+   ]
+  },
+  {
+   "id": "rivadavia-plan-f",
+   "cia": "rivadavia",
+   "cat": "Responsabilidad civil",
+   "nombre": "Plan F",
+   "bajada": "Responsabilidad civil, más robo e incendio total.",
+   "chips": [],
+   "items": [
+    [
+     "Daños a terceros",
+     "Lesiones, muerte o daños a cosas de personas que no viajan en tu vehículo."
+    ],
+    [
+     "Personas transportadas",
+     "Lesiones o muerte de quienes viajan en tu vehículo."
+    ],
+    [
+     "Robo e incendio total",
+     "Pérdida total del vehículo por incendio, robo o hurto."
+    ]
+   ]
+  },
+  {
+   "id": "rivadavia-plan-b",
+   "cia": "rivadavia",
+   "cat": "Responsabilidad civil",
+   "nombre": "Plan B",
+   "bajada": "Responsabilidad civil, más pérdida total también por accidente.",
+   "chips": [],
+   "items": [
+    [
+     "Daños a terceros",
+     "Lesiones, muerte o daños a cosas de personas que no viajan en tu vehículo."
+    ],
+    [
+     "Personas transportadas",
+     "Lesiones o muerte de quienes viajan en tu vehículo."
+    ],
+    [
+     "Pérdida total",
+     "Por accidente, incendio, robo o hurto."
+    ]
+   ]
+  },
+  {
+   "id": "rivadavia-plan-g",
+   "cia": "rivadavia",
+   "cat": "Responsabilidad civil",
+   "nombre": "Plan G",
+   "bajada": "Responsabilidad civil, más robo e incendio total y parcial.",
+   "chips": [],
+   "items": [
+    [
+     "Daños a terceros",
+     "Lesiones, muerte o daños a cosas de personas que no viajan en tu vehículo."
+    ],
+    [
+     "Personas transportadas",
+     "Lesiones o muerte de quienes viajan en tu vehículo."
+    ],
+    [
+     "Robo e incendio, total y parcial",
+     "Pérdida total o parcial por incendio, robo o hurto."
+    ]
+   ]
+  },
+  {
+   "id": "rivadavia-plan-c",
+   "cia": "rivadavia",
+   "cat": "Terceros completos",
+   "nombre": "Plan C",
+   "bajada": "Terceros completos con cristales laterales, cerraduras y grúa.",
+   "chips": [
+    "6 grúas al año",
+    "Cristales laterales"
+   ],
+   "items": [
+    [
+     "Responsabilidad civil",
+     "Lesiones, muerte o daños a terceros."
+    ],
+    [
+     "Pérdida total por accidente",
+     ""
+    ],
+    [
+     "Incendio, robo o hurto",
+     "Pérdida total o parcial."
+    ],
+    [
+     "Reposición de cristales laterales",
+     ""
+    ],
+    [
+     "Reposición de cerraduras exteriores",
+     ""
+    ],
+    [
+     "Grúa",
+     "6 servicios al año, hasta 1 por mes, hasta 200 km."
+    ]
+   ]
+  },
+  {
+   "id": "rivadavia-plan-m",
+   "cia": "rivadavia",
+   "cat": "Terceros completos",
+   "nombre": "Plan M",
+   "bajada": "Terceros completos con luneta, parabrisas y 12 grúas al año.",
+   "chips": [
+    "Luneta y parabrisas",
+    "12 grúas al año"
+   ],
+   "items": [
+    [
+     "Responsabilidad civil",
+     "Lesiones, muerte o daños a terceros."
+    ],
+    [
+     "Pérdida total por accidente",
+     ""
+    ],
+    [
+     "Incendio, robo o hurto",
+     "Pérdida total o parcial."
+    ],
+    [
+     "Reposición de cristales laterales",
+     ""
+    ],
+    [
+     "Reposición por robo",
+     "Antena, criquet, llave de rueda, cubiertas y cerradura."
+    ],
+    [
+     "Luneta y parabrisas",
+     "Con límite de cobertura."
+    ],
+    [
+     "Grúa",
+     "12 servicios al año, hasta 1 por mes, hasta 300 km."
+    ]
+   ]
+  },
+  {
+   "id": "rivadavia-plan-p",
+   "cia": "rivadavia",
+   "cat": "Terceros completos",
+   "nombre": "Plan P",
+   "bajada": "Terceros completos con granizo, luneta y parabrisas.",
+   "chips": [
+    "Granizo",
+    "Luneta y parabrisas",
+    "12 grúas al año"
+   ],
+   "items": [
+    [
+     "Responsabilidad civil",
+     "Lesiones, muerte o daños a terceros."
+    ],
+    [
+     "Pérdida total por accidente",
+     ""
+    ],
+    [
+     "Incendio, robo o hurto",
+     "Pérdida total o parcial."
+    ],
+    [
+     "Reposición de cristales laterales",
+     ""
+    ],
+    [
+     "Reposición por robo",
+     "Antena, criquet, llave de rueda, cubiertas y cerradura."
+    ],
+    [
+     "Luneta y parabrisas",
+     "Con límite de cobertura."
+    ],
+    [
+     "Granizo",
+     "Hasta el 10% de la suma asegurada."
+    ],
+    [
+     "Grúa",
+     "12 servicios al año, hasta 1 por mes, hasta 300 km."
+    ]
+   ]
+  },
+  {
+   "id": "rivadavia-plan-mx",
+   "cia": "rivadavia",
+   "cat": "Terceros completos",
+   "nombre": "Plan MX",
+   "bajada": "Terceros completos con luneta, parabrisas y granizo al 100%.",
+   "chips": [
+    "Granizo al 100%",
+    "Cristal del techo",
+    "12 grúas al año"
+   ],
+   "items": [
+    [
+     "Responsabilidad civil",
+     "Lesiones, muerte o daños a terceros."
+    ],
+    [
+     "Pérdida total por accidente",
+     ""
+    ],
+    [
+     "Incendio, robo o hurto",
+     "Pérdida total o parcial."
+    ],
+    [
+     "Reposición de cristales laterales",
+     ""
+    ],
+    [
+     "Reposición por robo",
+     "Antena, criquet, llave de rueda, cubiertas y cerradura."
+    ],
+    [
+     "Luneta, parabrisas y granizo al 100%",
+     ""
+    ],
+    [
+     "Rotura del cristal del techo",
+     ""
+    ],
+    [
+     "Grúa",
+     "12 servicios al año, hasta 1 por mes, hasta 300 km."
+    ]
+   ]
+  },
+  {
+   "id": "rivadavia-plan-d",
+   "cia": "rivadavia",
+   "cat": "Todo riesgo",
+   "nombre": "Plan D",
+   "bajada": "Todo riesgo con franquicia del 5% y auto sustituto.",
+   "chips": [
+    "Franquicia 5%",
+    "Auto sustituto",
+    "Granizo al 100%"
+   ],
+   "items": [
+    [
+     "Responsabilidad civil",
+     "Lesiones, muerte o daños a terceros."
+    ],
+    [
+     "Pérdida total por accidente",
+     ""
+    ],
+    [
+     "Incendio, robo o hurto",
+     "Pérdida total o parcial."
+    ],
+    [
+     "Reposición de cristales laterales",
+     ""
+    ],
+    [
+     "Reposición por robo",
+     "Antena, criquet, llave de rueda, cubiertas y cerradura."
+    ],
+    [
+     "Luneta, parabrisas y granizo al 100%",
+     ""
+    ],
+    [
+     "Grúa",
+     "12 servicios al año, hasta 1 por mes, hasta 300 km."
+    ],
+    [
+     "Auto sustituto",
+     "En caso de robo total."
+    ],
+    [
+     "Franquicia del 5%",
+     "Para los daños por accidente."
+    ]
+   ]
+  },
+  {
+   "id": "mercantil-m-basico",
+   "cia": "mercantil",
+   "cat": "Terceros completos",
+   "nombre": "Plan M Básico",
+   "bajada": "Responsabilidad civil, robo, incendio y accidente total.",
+   "chips": [],
+   "items": [
+    [
+     "Responsabilidad civil limitada",
+     "Daños a terceros, con límite de cobertura."
+    ],
+    [
+     "Incendio total y parcial",
+     ""
+    ],
+    [
+     "Robo o hurto total y parcial",
+     ""
+    ],
+    [
+     "Daños totales por accidente",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "mercantil-m-plus",
+   "cia": "mercantil",
+   "cat": "Terceros completos",
+   "nombre": "Plan M Plus",
+   "bajada": "Terceros completos con luneta, parabrisas y granizo sin límite.",
+   "chips": [
+    "Granizo sin límite",
+    "Luneta y parabrisas",
+    "Inundación"
+   ],
+   "items": [
+    [
+     "Responsabilidad civil limitada",
+     "Daños a terceros, con límite de cobertura."
+    ],
+    [
+     "Incendio total y parcial",
+     ""
+    ],
+    [
+     "Robo o hurto total y parcial",
+     ""
+    ],
+    [
+     "Daños totales por accidente",
+     ""
+    ],
+    [
+     "Daños parciales al amparo del robo total",
+     "Si te roban el vehículo y aparece, cubre los daños parciales."
+    ],
+    [
+     "Granizo e inundación",
+     "Daños parciales."
+    ],
+    [
+     "Luneta, parabrisas y granizo",
+     "Sin límite."
+    ]
+   ]
+  },
+  {
+   "id": "sancor-garage",
+   "cia": "sancor",
+   "cat": "Cobertura garage",
+   "nombre": "Garage",
+   "bajada": "Protección contra incendio y robo del vehículo.",
+   "chips": [],
+   "items": [
+    [
+     "Incendio parcial",
+     ""
+    ],
+    [
+     "Incendio total",
+     ""
+    ],
+    [
+     "Robo y hurto total",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "sancor-auto-max-15",
+   "cia": "sancor",
+   "cat": "Línea Auto Max",
+   "nombre": "Auto Max 15",
+   "bajada": "Responsabilidad civil, incendio y robo total.",
+   "chips": [],
+   "items": [
+    [
+     "Responsabilidad civil",
+     "Daños a terceros."
+    ],
+    [
+     "Incendio total",
+     ""
+    ],
+    [
+     "Robo y hurto total",
+     ""
+    ],
+    [
+     "Lock out o tumulto popular",
+     "Daños causados por estos hechos, según la cobertura contratada."
+    ]
+   ]
+  },
+  {
+   "id": "sancor-auto-max-3",
+   "cia": "sancor",
+   "cat": "Línea Auto Max",
+   "nombre": "Auto Max 3",
+   "bajada": "Robo e incendio total y parcial, con asistencia en viaje y legal.",
+   "chips": [
+    "Asistencia en viaje",
+    "Países limítrofes"
+   ],
+   "items": [
+    [
+     "Responsabilidad civil",
+     "Daños a terceros."
+    ],
+    [
+     "Incendio total y parcial",
+     ""
+    ],
+    [
+     "Robo y hurto total y parcial",
+     ""
+    ],
+    [
+     "Destrucción total al 80%",
+     "Pérdida total cuando el daño supera el 80%."
+    ],
+    [
+     "Lock out o tumulto popular",
+     "Daños causados por estos hechos, según la cobertura contratada."
+    ],
+    [
+     "Asistencia en viaje",
+     "Al vehículo y a las personas, con un llamado."
+    ],
+    [
+     "Asistencia legal y jurídica",
+     "Asesoramiento profesional ante un siniestro."
+    ],
+    [
+     "Extensión a países limítrofes",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "sancor-auto-max-13",
+   "cia": "sancor",
+   "cat": "Línea Auto Max",
+   "nombre": "Auto Max 13",
+   "bajada": "Incendio, robo y accidente total, con sistema CLEAS.",
+   "chips": [
+    "Accidente total",
+    "CLEAS"
+   ],
+   "items": [
+    [
+     "Responsabilidad civil",
+     "Daños a terceros."
+    ],
+    [
+     "Incendio total",
+     ""
+    ],
+    [
+     "Robo y hurto total",
+     ""
+    ],
+    [
+     "Accidente total",
+     "Destrucción total al 80%."
+    ],
+    [
+     "Lock out o tumulto popular",
+     "Daños causados por estos hechos, según la cobertura contratada."
+    ],
+    [
+     "Extensión a países limítrofes",
+     ""
+    ],
+    [
+     "CLEAS",
+     "Sistema de compensación de siniestros entre aseguradoras."
+    ]
+   ]
+  },
+  {
+   "id": "sancor-auto-max-6",
+   "cia": "sancor",
+   "cat": "Línea Auto Max",
+   "nombre": "Auto Max 6",
+   "bajada": "Granizo, terremoto e inundación sin límites ni deducibles.",
+   "chips": [
+    "Granizo sin límites",
+    "Asistencia en viaje",
+    "CLEAS"
+   ],
+   "items": [
+    [
+     "Responsabilidad civil",
+     "Daños a terceros."
+    ],
+    [
+     "Incendio total y parcial",
+     ""
+    ],
+    [
+     "Robo y hurto total y parcial",
+     ""
+    ],
+    [
+     "Accidente total",
+     "Destrucción total al 80%."
+    ],
+    [
+     "Granizo, terremoto e inundación",
+     "Pérdidas parciales o totales, sin límites ni deducibles."
+    ],
+    [
+     "Lock out o tumulto popular",
+     "Según la cobertura contratada."
+    ],
+    [
+     "Asistencia en viaje",
+     "Al vehículo y a las personas."
+    ],
+    [
+     "Asistencia legal",
+     "Asesoramiento profesional ante un siniestro."
+    ],
+    [
+     "Extensión a países limítrofes",
+     ""
+    ],
+    [
+     "CLEAS",
+     "Compensación de siniestros entre aseguradoras."
+    ]
+   ]
+  },
+  {
+   "id": "sancor-auto-premium-max",
+   "cia": "sancor",
+   "cat": "Terceros completos · con asistencia",
+   "nombre": "Auto Premium Max",
+   "bajada": "Reposición a 0 km, cristales y granizo sin límites ni deducibles.",
+   "chips": [
+    "Reposición 0 km",
+    "Cristales sin límite",
+    "Granizo sin límite"
+   ],
+   "items": [
+    [
+     "Reposición a 0 km",
+     "Por robo, hurto, incendio o accidente total, en el primer año del 0 km."
+    ],
+    [
+     "Cristales",
+     "Parabrisas, luneta, laterales y techo, sin límites ni deducibles."
+    ],
+    [
+     "Granizo, terremoto e inundación",
+     "Parcial o total, sin límites ni deducibles."
+    ],
+    [
+     "Responsabilidad civil",
+     "A terceros y a personas transportadas."
+    ],
+    [
+     "Incendio",
+     "Parcial o total, sin deducibles."
+    ],
+    [
+     "Robo o hurto",
+     "Parcial o total."
+    ],
+    [
+     "Accidente total",
+     "100% de la suma asegurada si la destrucción supera el 80%."
+    ],
+    [
+     "Cerraduras",
+     "Rotura por robo o intento, sin límite de eventos ni deducibles."
+    ],
+    [
+     "Daños parciales por robo total",
+     "Si el vehículo aparece, sin topes ni deducibles."
+    ],
+    [
+     "Lock out o tumulto popular",
+     ""
+    ],
+    [
+     "Asistencia en viaje",
+     "Al vehículo y a las personas."
+    ],
+    [
+     "Asistencia legal",
+     "Ante un siniestro."
+    ],
+    [
+     "Gastos de gestoría",
+     "En robo o hurto total y destrucción total."
+    ],
+    [
+     "Extensión a países limítrofes",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "sancor-todo-riesgo",
+   "cia": "sancor",
+   "cat": "Todo riesgo",
+   "nombre": "Todo Riesgo",
+   "bajada": "Todo lo de Auto Premium Max, más daños parciales por accidente.",
+   "chips": [
+    "Accidente parcial",
+    "Franquicia a elección"
+   ],
+   "incluye": {
+    "titulo": "Incluye todo Auto Premium Max",
+    "lista": [
+     "Reposición a 0 km",
+     "Cristales sin límite",
+     "Granizo, terremoto e inundación",
+     "Responsabilidad civil",
+     "Incendio y robo total y parcial",
+     "Accidente total",
+     "Cerraduras",
+     "Asistencia en viaje y legal",
+     "Gastos de gestoría",
+     "Países limítrofes"
+    ]
+   },
+   "items": [
+    [
+     "Accidente parcial",
+     "Protección de los daños parciales por accidente."
+    ],
+    [
+     "Franquicia a elección",
+     "Franquicias variables: elegís la que más te conviene."
+    ]
+   ]
+  }
+ ]
+}

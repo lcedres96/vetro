@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es" data-base="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Cards de planes · MP Consultora Automotriz</title>
+<link rel="icon" href="assets/logos/mp-logo.png">
+<link rel="stylesheet" href="assets/card.css">
+<link rel="stylesheet" href="assets/app.css">
+<script>if(!/\/$|\.html$/.test(location.pathname))location.replace(location.pathname+'/'+location.search+location.hash);</script>
+</head>
+<body>
+<div class="top">
+  <img src="assets/logos/mp-logo.png" alt="MP Consultora Automotriz">
+  <div class="tit">Cards de planes</div>
+  <div class="sp"></div>
+  <span class="pill" id="estadoCat">Cargando catálogo…</span>
+</div>
+
+<main class="app" id="app" hidden>
+  <section class="a-sel">
+    <div class="box">
+      <div class="eyb">1 · Elegí el plan</div>
+      <label for="selCia">Compañía</label>
+      <select id="selCia" class="campo"></select>
+      <label for="selPlan">Plan</label>
+      <select id="selPlan" class="campo"></select>
+      <div class="fila" style="margin-top:10px">
+        <button class="btn chico" id="btnNuevo" type="button">＋ Plan nuevo</button>
+        <button class="btn chico" id="btnDuplicar" type="button">Duplicar este plan</button>
+      </div>
+    </div>
+    <div class="box">
+      <div class="eyb">2 · Cliente</div>
+      <label for="cliente">Nombre del cliente <span style="font-weight:400">(opcional)</span></label>
+      <input id="cliente" class="campo" maxlength="60" placeholder="Ej.: Juan Pérez" autocomplete="off">
+      <div class="ayuda">Aparece en la card como “Propuesta para…”. No se guarda en el catálogo.</div>
+    </div>
+  </section>
+
+  <section class="a-prev">
+    <div class="prev">
+      <div class="marco" id="marco"><div class="escala" id="escala"></div></div>
+      <div class="acciones">
+        <button class="btn" id="btnCopiar" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>Copiar link</button>
+        <button class="btn wa" id="btnWa" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg>Enviar link</button>
+        <button class="btn pri" id="btnPdf" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Descargar PDF</button>
+        <button class="btn" id="btnCompartir" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Compartir PDF</button>
+      </div>
+      <div class="nota" id="notaLink"></div>
+    </div>
+  </section>
+
+  <section class="a-edit">
+    <div class="box">
+      <div class="eyb">3 · Textos de la card</div>
+      <label for="fCat">Categoría</label>
+      <input id="fCat" class="campo" maxlength="50" list="listaCats" placeholder="Ej.: Terceros completos">
+      <datalist id="listaCats"></datalist>
+      <label for="fNombre">Nombre del plan</label>
+      <input id="fNombre" class="campo" maxlength="60" placeholder="Ej.: Plan MX">
+      <label for="fBajada">Bajada</label>
+      <textarea id="fBajada" class="campo" maxlength="140" rows="2" placeholder="Una frase que resuma el plan"></textarea>
+      <label>Destacados <span style="font-weight:400">(hasta 3, opcionales)</span></label>
+      <div class="fila"><input class="campo fChip" maxlength="30"><input class="campo fChip" maxlength="30"><input class="campo fChip" maxlength="30"></div>
+    </div>
+    <div class="box">
+      <div class="eyb">4 · Coberturas</div>
+      <div id="coberturas"></div>
+      <button class="btn chico" id="btnAgregar" type="button">＋ Agregar cobertura</button>
+      <label class="check"><input type="checkbox" id="fIncluye"> Bloque “Incluye todo…” (para planes que suman a otro)</label>
+      <div id="bloqueIncluye" hidden>
+        <label for="fIncTit">Título del bloque</label>
+        <input id="fIncTit" class="campo" maxlength="70" placeholder="Ej.: Incluye todo Auto Premium Max">
+        <label for="fIncLista">Qué incluye <span style="font-weight:400">(uno por línea)</span></label>
+        <textarea id="fIncLista" class="campo" rows="5"></textarea>
+      </div>
+    </div>
+    <div class="guardar">
+      <div class="estado" id="estadoPlan"><b>Sin cambios</b>Plan guardado en el catálogo</div>
+      <button class="btn chico" id="btnDescartar" type="button">Descartar cambios</button>
+      <button class="btn chico peligro" id="btnBorrar" type="button">Borrar plan</button>
+      <button class="btn pri" id="btnGuardar" type="button">Guardar en el catálogo</button>
+    </div>
+  </section>
+</main>
+<div class="cargando" id="cargando">Cargando…</div>
+
+<script src="assets/lib/html-to-image.js"></script>
+<script src="assets/lib/jspdf.umd.min.js"></script>
+<script src="assets/card.js"></script>
+<script src="assets/comun.js"></script>
+<script src="assets/panel.js"></script>
+</body>
+</html>

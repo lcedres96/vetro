@@ -1,0 +1,4 @@
+# Lo que genera el servidor (catálogo, clave y respaldos) no va al repositorio
+datos/*
+!datos/.htaccess
+!datos/index.html

@@ -1,0 +1,298 @@
+/* Panel del ejecutivo: elegir, editar, guardar y enviar la card de un plan */
+(function(){
+  const $=id=>document.getElementById(id);
+  const S={cat:null,api:false,clave:'',ciaId:null,planId:null,borrador:null,original:null,pdf:null};
+  try{S.clave=sessionStorage.getItem('mpClave')||'';}catch(e){}
+  const clon=o=>JSON.parse(JSON.stringify(o));
+  const NUEVA_CIA='__nueva', NUEVO_PLAN='__nuevo';
+
+  // ---------- datos del plan
+  function normalizar(p){
+    const n={id:p.id||'',cia:p.cia,cat:(p.cat||'').trim(),nombre:(p.nombre||'').trim(),bajada:(p.bajada||'').trim(),
+      chips:(p.chips||[]).map(c=>String(c).trim()).filter(Boolean).slice(0,3),
+      items:(p.items||[]).map(([t,d])=>[String(t||'').trim(),String(d||'').trim()]).filter(it=>it[0])};
+    if(p.incluye&&p.incluye.titulo&&(p.incluye.lista||[]).length){
+      const l=p.incluye.lista.map(x=>String(x).trim()).filter(Boolean);
+      if(p.incluye.titulo.trim()&&l.length) n.incluye={titulo:p.incluye.titulo.trim(),lista:l};
+    }
+    return n;
+  }
+  const firma=p=>JSON.stringify(normalizar(p));
+  const sucio=()=>S.original===null||firma(S.borrador)!==S.original;
+  const cia=()=>S.cat.companias[S.borrador?S.borrador.cia:S.ciaId];
+  const planesDe=id=>S.cat.planes.filter(p=>p.cia===id);
+  const cliente=()=>$('cliente').value.trim();
+
+  // ---------- selects
+  function llenarCias(){
+    const s=$('selCia'); s.innerHTML='';
+    Object.entries(S.cat.companias).forEach(([id,c])=>s.add(new Option(c.nombre,id)));
+    if(S.api) s.add(new Option('＋ Nueva compañía…',NUEVA_CIA));
+    s.value=S.ciaId;
+  }
+  function llenarPlanes(){
+    const s=$('selPlan'); s.innerHTML='';
+    planesDe(S.ciaId).forEach(p=>s.add(new Option(p.nombre,p.id)));
+    if(!S.planId) s.add(new Option('Plan nuevo (sin guardar)',NUEVO_PLAN));
+    s.value=S.planId||NUEVO_PLAN;
+  }
+  function llenarCategorias(){
+    const cats=[...new Set(S.cat.planes.map(p=>p.cat).filter(Boolean))];
+    $('listaCats').innerHTML=cats.map(c=>`<option value="${MPCard.esc(c)}">`).join('');
+  }
+
+  // ---------- formulario
+  function llenarForm(){
+    const p=S.borrador;
+    $('fCat').value=p.cat||''; $('fNombre').value=p.nombre||''; $('fBajada').value=p.bajada||'';
+    document.querySelectorAll('.fChip').forEach((el,i)=>el.value=(p.chips||[])[i]||'');
+    const inc=!!(p.incluye&&p.incluye.titulo);
+    $('fIncluye').checked=inc; $('bloqueIncluye').hidden=!inc;
+    $('fIncTit').value=inc?p.incluye.titulo:''; $('fIncLista').value=inc?p.incluye.lista.join('\n'):'';
+    dibujarCoberturas();
+  }
+  function leerForm(){
+    const p=S.borrador;
+    p.cat=$('fCat').value; p.nombre=$('fNombre').value; p.bajada=$('fBajada').value;
+    p.chips=[...document.querySelectorAll('.fChip')].map(e=>e.value);
+    if($('fIncluye').checked) p.incluye={titulo:$('fIncTit').value,lista:$('fIncLista').value.split('\n')};
+    else delete p.incluye;
+  }
+  const ICO={arriba:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 15l6-6 6 6"/></svg>',
+    abajo:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>',
+    quitar:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'};
+  function dibujarCoberturas(){
+    const c=$('coberturas'), its=S.borrador.items; c.innerHTML='';
+    its.forEach((it,i)=>{
+      const d=document.createElement('div'); d.className='cob';
+      d.innerHTML=`<div class="herr"><span class="n">COBERTURA ${i+1}</span>
+        <button class="ico" data-a="arriba" title="Subir" aria-label="Subir" ${i===0?'disabled':''}>${ICO.arriba}</button>
+        <button class="ico" data-a="abajo" title="Bajar" aria-label="Bajar" ${i===its.length-1?'disabled':''}>${ICO.abajo}</button>
+        <button class="ico" data-a="quitar" title="Quitar" aria-label="Quitar" ${its.length===1?'disabled':''}>${ICO.quitar}</button></div>
+        <input class="campo" data-k="0" maxlength="90" placeholder="Título (ej.: Granizo)">
+        <input class="campo" data-k="1" maxlength="160" placeholder="Detalle (opcional)">`;
+      d.querySelector('[data-k="0"]').value=it[0]||''; d.querySelector('[data-k="1"]').value=it[1]||'';
+      d.querySelectorAll('input').forEach(inp=>inp.addEventListener('input',()=>{its[i][+inp.dataset.k]=inp.value;cambio();}));
+      d.querySelectorAll('.ico').forEach(b=>b.addEventListener('click',()=>{
+        const a=b.dataset.a;
+        if(a==='quitar') its.splice(i,1);
+        else{const j=a==='arriba'?i-1:i+1;[its[i],its[j]]=[its[j],its[i]];}
+        dibujarCoberturas(); cambio();
+      }));
+      c.appendChild(d);
+    });
+    $('btnAgregar').disabled=its.length>=20;
+  }
+
+  // ---------- vista previa y estado
+  let tRender=null, turno=0;
+  function cambio(){ S.pdf=null; actualizarEstado(); clearTimeout(tRender); tRender=setTimeout(dibujarPrevia,120); }
+  async function dibujarPrevia(){
+    const t=++turno; const tmp=document.createElement('div'); tmp.style.cssText='position:fixed;left:-20000px;top:0;width:1080px;height:1350px';
+    document.body.appendChild(tmp);
+    await MPCard.render(tmp,normalizar(S.borrador),cia(),{cliente:cliente(),base:MP.base});
+    if(t===turno){ $('escala').replaceChildren(...tmp.childNodes); }
+    tmp.remove();
+  }
+  function actualizarEstado(){
+    const nuevo=!S.planId, sc=sucio();
+    const e=$('estadoPlan'); e.classList.toggle('sucio',sc);
+    e.innerHTML=nuevo?'<b>Plan nuevo</b>Todavía no está en el catálogo':sc?'<b>Cambios sin guardar</b>Guardalos para que los vea todo el equipo':'<b>Sin cambios</b>Plan guardado en el catálogo';
+    $('btnGuardar').disabled=!S.api||!sc; $('btnDescartar').disabled=!sc||nuevo&&!S.planIdPrevio; $('btnBorrar').disabled=!S.api||nuevo;
+    const n=$('notaLink'); n.className='nota';
+    if(!S.api){n.textContent='Catálogo compartido sin conexión: podés armar y enviar cards, pero no guardar cambios.';n.classList.add('aviso');}
+    else if(sc){n.textContent=nuevo?'El link y el PDF muestran este plan aunque todavía no esté guardado.':'El link y el PDF muestran tu versión con cambios.';n.classList.add('aviso');}
+    else n.textContent='El cliente abre la card en el link y la puede descargar en PDF.';
+  }
+  function ajustar(){
+    const prev=document.querySelector('.prev'); const w=prev.clientWidth-38;
+    const h=innerWidth>900?innerHeight-78-36-118:1e9;
+    MP.ajustarEscala($('marco'),$('escala'),w,Math.max(h,300));
+  }
+
+  // ---------- cambiar de plan
+  async function confirmarDescarte(){
+    if(!sucio()||(!S.planId&&firma(S.borrador)===firma(plantilla()))) return true;
+    const r=await MP.ventana({titulo:'Tenés cambios sin guardar',texto:'Si cambiás de plan, se pierden los cambios de este.',botones:[{id:'no',txt:'Seguir editando'},{id:'si',txt:'Descartar cambios',cls:'peligro'}]});
+    return r==='si';
+  }
+  function plantilla(){return {id:'',cia:S.ciaId,cat:'',nombre:'',bajada:'',chips:[],items:[['','']]};}
+  function cargarPlan(id){
+    const p=S.cat.planes.find(x=>x.id===id);
+    if(!p){ nuevoPlan(); return; }
+    S.ciaId=p.cia; S.planId=p.id; S.borrador=clon(p); if(!S.borrador.items.length)S.borrador.items=[['','']];
+    S.original=firma(p); $('selCia').value=S.ciaId; llenarPlanes(); llenarForm(); cambio();
+  }
+  function nuevoPlan(desde){
+    S.planIdPrevio=S.planId; S.planId=null; S.original=null;
+    S.borrador=desde?Object.assign(clon(desde),{id:'',nombre:(desde.nombre||'')+' (copia)'}):plantilla();
+    S.borrador.cia=S.ciaId; llenarPlanes(); llenarForm(); cambio();
+    setTimeout(()=>$('fNombre').focus(),50);
+  }
+
+  // ---------- clave del equipo
+  async function pedirClave(){
+    if(!S.api){MP.aviso('El catálogo compartido no está conectado.');return null;}
+    if(S.clave) return S.clave;
+    let tiene=true; try{const r=await fetch(MP.base+'api.php?estado=1',{cache:'no-store'});tiene=(await r.json()).clave;}catch(e){}
+    if(!tiene){
+      const r=await MP.ventana({titulo:'Crear la clave del equipo',texto:'Es la primera vez que se guarda algo en el catálogo. Elegí una clave para el equipo de ejecutivos (mínimo 8 caracteres). Se va a pedir para guardar o borrar planes.',
+        html:'<label for="c1">Clave nueva</label><input id="c1" type="password" class="campo" autocomplete="new-password"><label for="c2">Repetila</label><input id="c2" type="password" class="campo" autocomplete="new-password">',
+        botones:[{id:'no',txt:'Cancelar'},{id:'ok',txt:'Crear clave',cls:'pri',antes:async v=>{
+          const a=v.querySelector('#c1').value,b=v.querySelector('#c2').value;
+          if(a.length<8) throw new Error('La clave tiene que tener al menos 8 caracteres.');
+          if(a!==b) throw new Error('Las dos claves no coinciden.');
+          await MP.api({accion:'crear_clave',clave_nueva:a}); S.clave=a;
+        }}]});
+      if(r!=='ok') return null;
+    } else {
+      const r=await MP.ventana({titulo:'Clave del equipo',texto:'Para guardar cambios en el catálogo compartido, ingresá la clave del equipo.',
+        html:'<label for="c1">Clave</label><input id="c1" type="password" class="campo" autocomplete="current-password">',
+        botones:[{id:'no',txt:'Cancelar'},{id:'ok',txt:'Continuar',cls:'pri',antes:async v=>{
+          const a=v.querySelector('#c1').value; if(!a) throw new Error('Ingresá la clave.');
+          await MP.api({accion:'verificar',clave:a}); S.clave=a;
+        }}]});
+      if(r!=='ok') return null;
+    }
+    try{sessionStorage.setItem('mpClave',S.clave);}catch(e){}
+    return S.clave;
+  }
+  async function conClave(accion){
+    const clave=await pedirClave(); if(!clave) return null;
+    try{ return await MP.api(Object.assign({clave},accion)); }
+    catch(e){
+      if(e.codigo===401){ S.clave=''; try{sessionStorage.removeItem('mpClave');}catch(_){} MP.aviso('La clave no es correcta. Probá de nuevo.'); }
+      else MP.aviso(e.message);
+      return null;
+    }
+  }
+
+  // ---------- guardar / borrar / descartar
+  async function guardar(){
+    leerForm(); const p=normalizar(S.borrador);
+    if(!p.nombre){MP.aviso('Falta el nombre del plan.');$('fNombre').focus();return;}
+    if(!p.items.length){MP.aviso('Agregá al menos una cobertura.');return;}
+    const b=$('btnGuardar'); b.disabled=true; b.textContent='Guardando…';
+    const r=await conClave({accion:'guardar_plan',plan:p});
+    b.textContent='Guardar en el catálogo';
+    if(!r){actualizarEstado();return;}
+    S.cat=r.catalogo; llenarCategorias(); cargarPlan(r.plan.id); MP.aviso('Plan guardado en el catálogo.');
+  }
+  async function borrar(){
+    const p=S.cat.planes.find(x=>x.id===S.planId); if(!p) return;
+    const ok=await MP.ventana({titulo:`¿Borrar ${p.nombre}?`,texto:`Se quita del catálogo para todo el equipo. Los links que ya se enviaron de este plan van a dejar de funcionar. Queda una copia de respaldo en el servidor.`,
+      botones:[{id:'no',txt:'Cancelar'},{id:'si',txt:'Borrar plan',cls:'pri'}]});
+    if(ok!=='si') return;
+    const r=await conClave({accion:'borrar_plan',id:p.id}); if(!r) return;
+    S.cat=r.catalogo; const resto=planesDe(S.ciaId); MP.aviso('Plan borrado.');
+    if(resto.length) cargarPlan(resto[0].id); else nuevoPlan();
+  }
+  function descartar(){ if(S.planId) cargarPlan(S.planId); else if(S.planIdPrevio) cargarPlan(S.planIdPrevio); }
+
+  // ---------- nueva compañía
+  function achicarLogo(file){
+    return new Promise((res,rej)=>{
+      if(!/^image\/(png|jpeg|webp)$/.test(file.type)) return rej(new Error('El logo tiene que ser PNG, JPG o WebP.'));
+      const img=new Image(); const u=URL.createObjectURL(file);
+      img.onload=()=>{
+        const k=Math.min(1,940/img.width,240/img.height); const c=document.createElement('canvas');
+        c.width=Math.round(img.width*k); c.height=Math.round(img.height*k);
+        c.getContext('2d').drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(u);
+        res(c.toDataURL('image/png'));
+      };
+      img.onerror=()=>rej(new Error('No se pudo leer la imagen.')); img.src=u;
+    });
+  }
+  // el input de archivo vive en la ventana: se engancha al abrirse
+  document.addEventListener('change',async e=>{
+    if(e.target.id!=='nc2'||!e.target.files[0]) return;
+    const pv=document.getElementById('nc3');
+    try{ const d=await achicarLogo(e.target.files[0]); pv.innerHTML=`<img src="${d}" alt="">`; setLogo(d); }
+    catch(err){ pv.textContent=err.message; setLogo(null); }
+  });
+  let setLogo=()=>{};
+
+  // ---------- enviar
+  const linkActual=()=>MP.armarLink(normalizar(S.borrador),{guardado:!!S.planId&&!sucio(),cliente:cliente()});
+  async function copiar(){
+    const l=linkActual();
+    try{ await navigator.clipboard.writeText(l); MP.aviso('Link copiado.'); }
+    catch(e){ await MP.ventana({titulo:'Link de la card',html:`<textarea class="campo" rows="4" readonly>${MPCard.esc(l)}</textarea>`,botones:[{id:'ok',txt:'Listo',cls:'pri'}]}); }
+  }
+  function whatsapp(){
+    const p=normalizar(S.borrador), c=cliente().split(/\s+/)[0];
+    const txt=`¡Hola${c?' '+c:''}! Te comparto el detalle del ${p.nombre||'plan'} de ${cia().nombre}: ${linkActual()}`;
+    window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank','noopener');
+  }
+  async function generarPDF(){
+    const p=normalizar(S.borrador), clave=firma(p)+'|'+cliente();
+    if(S.pdf&&S.pdf.clave===clave) return S.pdf;
+    const blob=await MP.crearPDF(p,cia(),cliente());
+    S.pdf={clave,blob,nombre:MP.nombreArchivo(p,cia(),cliente())}; return S.pdf;
+  }
+  async function conBoton(b,fn){ const t=b.innerHTML; b.disabled=true; b.lastChild.textContent='Generando…'; try{await fn();}catch(e){ if(e&&e.name!=='AbortError'){console.error(e);MP.aviso('No se pudo generar el PDF.');} } finally{ b.innerHTML=t; b.disabled=false; } }
+  function pdf(){ return conBoton($('btnPdf'),async()=>{ const r=await generarPDF(); MP.descargar(r.blob,r.nombre); MP.aviso('PDF descargado.'); }); }
+  function compartirPDF(){ return conBoton($('btnCompartir'),async()=>{
+    const r=await generarPDF();
+    try{ await MP.compartir(r.blob,r.nombre); }
+    catch(e){
+      if(e.name!=='NotAllowedError') throw e;
+      // el navegador pide un toque nuevo después de generar el archivo
+      await MP.ventana({titulo:'El PDF está listo',botones:[{id:'no',txt:'Cerrar'},{id:'ok',txt:'Compartir',cls:'pri',antes:()=>MP.compartir(r.blob,r.nombre).catch(err=>{if(err.name!=='AbortError')throw err;})}]});
+    }
+  }); }
+
+  // ---------- inicio
+  async function iniciar(){
+    const {cat,api}=await MP.cargarCatalogo(); S.cat=cat; S.api=api;
+    const pill=$('estadoCat'); pill.className='pill '+(api?'ok':'off'); pill.textContent=api?'Catálogo compartido':'Sin conexión al catálogo';
+    S.ciaId=Object.keys(cat.companias)[0];
+    llenarCias(); llenarCategorias();
+    const prim=planesDe(S.ciaId)[0]; if(prim) cargarPlan(prim.id); else nuevoPlan();
+    $('cargando').remove(); $('app').hidden=false;
+    if($('btnCompartir')&&MP.puedeCompartirArchivos()) $('btnCompartir').hidden=false;
+    ajustar(); new ResizeObserver(ajustar).observe(document.querySelector('.prev')); addEventListener('resize',ajustar);
+  }
+
+  // eventos
+  $('selCia').addEventListener('change',async e=>{
+    const v=e.target.value;
+    if(!(await confirmarDescarte())){ e.target.value=S.ciaId; return; }
+    if(v===NUEVA_CIA){
+      let logoSel=null; setLogo=d=>logoSel=d;
+      const clave=await pedirClave(); if(!clave){ e.target.value=S.ciaId; return; }
+      const r=await MP.ventana({titulo:'Nueva compañía',texto:'Subí el logo oficial, idealmente sobre fondo blanco o transparente.',
+        html:`<label for="nc1">Nombre</label><input id="nc1" class="campo" maxlength="60" placeholder="Ej.: Federación Patronal">
+          <label for="nc2">Logo (PNG, JPG o WebP)</label><input id="nc2" type="file" class="campo" accept="image/png,image/jpeg,image/webp">
+          <div class="logoprev" id="nc3">Vista previa del logo</div>`,
+        botones:[{id:'no',txt:'Cancelar'},{id:'ok',txt:'Guardar compañía',cls:'pri',antes:async v=>{
+          const nombre=v.querySelector('#nc1').value.trim();
+          if(!nombre) throw new Error('Falta el nombre.'); if(!logoSel) throw new Error('Falta el logo.');
+          let d; try{ d=await MP.api({accion:'guardar_cia',clave:S.clave,cia:{nombre,logo:logoSel,alto:110}}); }
+          catch(err){ if(err.codigo===401){S.clave='';try{sessionStorage.removeItem('mpClave');}catch(_){} throw new Error('La clave no es correcta.');} throw err; }
+          S.cat=d.catalogo; S.ciaId=d.id;
+        }}]});
+      setLogo=()=>{};
+      llenarCias();
+      if(r==='ok'){ MP.aviso('Compañía guardada. Ahora cargá su primer plan.'); nuevoPlan(); }
+      return;
+    }
+    S.ciaId=v; const prim=planesDe(v)[0]; if(prim) cargarPlan(prim.id); else nuevoPlan();
+  });
+  $('selPlan').addEventListener('change',async e=>{
+    const v=e.target.value; if(v===NUEVO_PLAN) return;
+    if(!(await confirmarDescarte())){ e.target.value=S.planId||NUEVO_PLAN; return; }
+    cargarPlan(v);
+  });
+  $('btnNuevo').onclick=async()=>{ if(await confirmarDescarte()) nuevoPlan(); };
+  $('btnDuplicar').onclick=async()=>{ leerForm(); const base=normalizar(S.borrador); if(await confirmarDescarte()) nuevoPlan(base); };
+  ['fCat','fNombre','fBajada','fIncTit','fIncLista'].forEach(id=>$(id).addEventListener('input',()=>{leerForm();cambio();}));
+  document.querySelectorAll('.fChip').forEach(el=>el.addEventListener('input',()=>{leerForm();cambio();}));
+  $('fIncluye').addEventListener('change',()=>{ $('bloqueIncluye').hidden=!$('fIncluye').checked; leerForm(); cambio(); });
+  $('btnAgregar').onclick=()=>{ S.borrador.items.push(['','']); dibujarCoberturas(); cambio(); const ins=$('coberturas').querySelectorAll('.cob input[data-k="0"]'); ins[ins.length-1].focus(); };
+  $('cliente').addEventListener('input',cambio);
+  $('btnGuardar').onclick=guardar; $('btnBorrar').onclick=borrar; $('btnDescartar').onclick=descartar;
+  $('btnCopiar').onclick=copiar; $('btnWa').onclick=whatsapp; $('btnPdf').onclick=pdf; $('btnCompartir').onclick=compartirPDF;
+  addEventListener('beforeunload',e=>{ if(S.borrador&&S.planId&&sucio()){e.preventDefault();e.returnValue='';} });
+  iniciar().catch(e=>{console.error(e);$('cargando').textContent='No se pudo cargar el catálogo. Recargá la página.';});
+})();
