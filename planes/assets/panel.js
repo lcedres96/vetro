@@ -30,11 +30,28 @@
     if(S.api) s.add(new Option('＋ Nueva compañía…',NUEVA_CIA));
     s.value=S.ciaId;
   }
+  // buscador de planes dentro de la compañía: "M" lleva a Plan M, "15" a Auto Max 15
+  const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
+  const sinPlan=s=>norm(s).replace(/^plan /,'');
+  function buscarPlanes(q){
+    q=sinPlan(q); const ps=planesDe(S.ciaId);
+    if(!q) return ps.map(p=>({p,r:3}));
+    const rango=p=>{const n=sinPlan(p.nombre); return n===q?0:n.split(' ').includes(q)?0.5:n.startsWith(q)?1:n.split(' ').some(w=>w.startsWith(q))?2:norm(p.nombre).includes(q)?3:9;};
+    return ps.map(p=>({p,r:rango(p)})).filter(x=>x.r<9).sort((a,b)=>a.r-b.r);
+  }
   function llenarPlanes(){
     const s=$('selPlan'); s.innerHTML='';
-    planesDe(S.ciaId).forEach(p=>s.add(new Option(p.nombre,p.id)));
+    const lista=buscarPlanes($('buscarPlan').value).map(x=>x.p);
+    lista.forEach(p=>s.add(new Option(p.nombre,p.id)));
     if(!S.planId) s.add(new Option('Plan nuevo (sin guardar)',NUEVO_PLAN));
-    s.value=S.planId||NUEVO_PLAN;
+    else if(!lista.some(p=>p.id===S.planId)){ const o=new Option(lista.length?'— Elegí un plan —':'Ningún plan coincide',''); o.disabled=true; s.add(o,0); }
+    s.value=S.planId&&lista.some(p=>p.id===S.planId)?S.planId:S.planId?'':NUEVO_PLAN;
+  }
+  async function irAlPlan(forzar){
+    const q=$('buscarPlan').value; llenarPlanes(); if(!sinPlan(q)) return;
+    const l=buscarPlanes(q), top=l[0];
+    if(!top||top.p.id===S.planId) return;
+    if(forzar||l.length===1||top.r<1&&!(l[1]&&l[1].r===top.r)){ if(await confirmarDescarte()) cargarPlan(top.p.id); }
   }
   function llenarCategorias(){
     const cats=[...new Set(S.cat.planes.map(p=>p.cat).filter(Boolean))];
@@ -270,19 +287,24 @@
           if(!nombre) throw new Error('Falta el nombre.'); if(!logoSel) throw new Error('Falta el logo.');
           let d; try{ d=await MP.api({accion:'guardar_cia',clave:S.clave,cia:{nombre,logo:logoSel,alto:110}}); }
           catch(err){ if(err.codigo===401){S.clave='';try{sessionStorage.removeItem('mpClave');}catch(_){} throw new Error('La clave no es correcta.');} throw err; }
-          S.cat=d.catalogo; S.ciaId=d.id;
+          S.cat=d.catalogo; S.ciaId=d.id; $('buscarPlan').value='';
         }}]});
       setLogo=()=>{};
       llenarCias();
       if(r==='ok'){ MP.aviso('Compañía guardada. Ahora cargá su primer plan.'); nuevoPlan(); }
       return;
     }
-    S.ciaId=v; const prim=planesDe(v)[0]; if(prim) cargarPlan(prim.id); else nuevoPlan();
+    $('buscarPlan').value=''; S.ciaId=v; const prim=planesDe(v)[0]; if(prim) cargarPlan(prim.id); else nuevoPlan();
   });
   $('selPlan').addEventListener('change',async e=>{
-    const v=e.target.value; if(v===NUEVO_PLAN) return;
+    const v=e.target.value; if(v===NUEVO_PLAN||v==='') return;
     if(!(await confirmarDescarte())){ e.target.value=S.planId||NUEVO_PLAN; return; }
     cargarPlan(v);
+  });
+  $('buscarPlan').addEventListener('input',()=>irAlPlan(false));
+  $('buscarPlan').addEventListener('keydown',e=>{
+    if(e.key==='Enter'){ e.preventDefault(); irAlPlan(true); }
+    else if(e.key==='Escape'){ e.target.value=''; llenarPlanes(); }
   });
   $('btnNuevo').onclick=async()=>{ if(await confirmarDescarte()) nuevoPlan(); };
   $('btnDuplicar').onclick=async()=>{ leerForm(); const base=normalizar(S.borrador); if(await confirmarDescarte()) nuevoPlan(base); };

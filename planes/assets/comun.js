@@ -42,6 +42,15 @@
   // ---- PDF de la card
   const esSafari=/^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent);
   MP.nombreArchivo=(plan,cia,cliente)=>['MP',cia&&cia.nombre,plan.nombre,cliente].filter(x=>x&&String(x).trim()).join(' - ').replace(/[\\/:*?"<>|]+/g,'').slice(0,120)+'.pdf';
+  // La copia que se pasa a imagen trae la altura en px de cada texto (y de las filas de la lista).
+  // Si al dibujarla un título corta en una línea más, se pisaría con la descripción: se sueltan esas alturas.
+  MP.soltarAlturas=function({root}){
+    root.querySelectorAll('.head,.head *,.panel,.panel *,.para,.para *,.fd,.fd *').forEach(e=>{
+      if(e.tagName==='IMG'||e.closest('.ck,svg')) return;
+      e.style.height='auto';
+      if(e.classList.contains('lista')){ e.style.gridTemplateRows='none'; e.style.gridAutoRows='auto'; }
+    });
+  };
   MP.crearPDF=async function(plan,cia,cliente){
     const host=document.createElement('div');
     host.style.cssText='position:fixed;left:-20000px;top:0;width:1080px;height:1350px;pointer-events:none';
@@ -49,7 +58,7 @@
     try{
       await MPCard.render(host,plan,cia,{cliente,base:MP.base});
       const nodo=host.firstElementChild;
-      const op={pixelRatio:2,width:1080,height:1350,backgroundColor:'#ffffff'};
+      const op={pixelRatio:2,width:1080,height:1350,backgroundColor:'#ffffff',onClone:MP.soltarAlturas};
       let lienzo=await htmlToImage.toCanvas(nodo,op);
       if(esSafari) lienzo=await htmlToImage.toCanvas(nodo,op); // Safari a veces omite imágenes en la primera pasada
       const {jsPDF}=window.jspdf;
