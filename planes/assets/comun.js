@@ -21,14 +21,22 @@
     return d;
   };
 
-  // ---- links: #p=<id> si el plan está guardado; #d=<datos> si tiene cambios sin guardar. &c=<cliente>
+  // un plan puntual, en la versión exacta que se envió (aunque después se haya editado o borrado)
+  MP.planEnviado=async function(id,v){
+    try{
+      const r=await fetch(MP.base+'api.php?plan='+encodeURIComponent(id)+'&v='+encodeURIComponent(v||''),{cache:'no-store'});
+      const d=await r.json(); return r.ok&&d.ok?d:null;
+    }catch(e){ return null; }
+  };
+
+  // ---- links: #p=<id>&v=<versión> si el plan está guardado; #d=<datos> si tiene cambios sin guardar. &c=<cliente>
   const b64=s=>{const b=new TextEncoder().encode(s);let t='';for(let i=0;i<b.length;i+=0x8000)t+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(t).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');};
   const deb64=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const t=atob(s);const b=new Uint8Array(t.length);for(let i=0;i<t.length;i++)b[i]=t.charCodeAt(i);return new TextDecoder().decode(b);};
-  MP.armarLink=function(plan,{guardado,cliente}){
+  MP.armarLink=function(plan,{guardado,cliente,version}){
     const u=new URL('ver/',location.href.split('#')[0].split('?')[0].replace(/[^/]*$/,''));
     const h=new URLSearchParams();
-    if(guardado&&plan.id) h.set('p',plan.id);
-    else{const {id,...resto}=plan;h.set('d',b64(JSON.stringify(resto)));}
+    if(guardado&&plan.id){ h.set('p',plan.id); if(version) h.set('v',version); }
+    else{const {id,v,...resto}=plan;h.set('d',b64(JSON.stringify(resto)));}
     if(cliente&&cliente.trim()) h.set('c',cliente.trim());
     return u.href+'#'+h.toString();
   };
@@ -36,7 +44,7 @@
     const h=new URLSearchParams(location.hash.slice(1));
     let plan=null,error=null;
     if(h.get('d')){try{plan=JSON.parse(deb64(h.get('d')));}catch(e){error='El link está incompleto o dañado.';}}
-    return {id:h.get('p'),plan,error,cliente:h.get('c')||''};
+    return {id:h.get('p'),v:h.get('v')||'',plan,error,cliente:h.get('c')||''};
   };
 
   // ---- PDF de la card
@@ -51,7 +59,19 @@
       if(e.classList.contains('lista')){ e.style.gridTemplateRows='none'; e.style.gridAutoRows='auto'; }
     });
   };
+  // librerías del PDF (~800 KB): se bajan en segundo plano, después de mostrar la card
+  let libs=null;
+  const cargarScript=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('No se pudo cargar '+src));document.head.appendChild(s);});
+  MP.cargarLibs=function(){
+    if(!libs) libs=Promise.all([
+      window.htmlToImage?0:cargarScript(MP.base+'assets/lib/html-to-image.js'),
+      window.jspdf?0:cargarScript(MP.base+'assets/lib/jspdf.umd.min.js')
+    ]).catch(e=>{libs=null;throw e;});
+    return libs;
+  };
+  MP.precargarLibs=function(){ const f=()=>MP.cargarLibs().catch(()=>{}); window.requestIdleCallback?requestIdleCallback(f,{timeout:2500}):setTimeout(f,1200); };
   MP.crearPDF=async function(plan,cia,cliente){
+    await MP.cargarLibs();
     const host=document.createElement('div');
     host.style.cssText='position:fixed;left:-20000px;top:0;width:1080px;height:1350px;pointer-events:none';
     document.body.appendChild(host);

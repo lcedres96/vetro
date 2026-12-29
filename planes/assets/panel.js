@@ -30,13 +30,14 @@
     if(S.api) s.add(new Option('＋ Nueva compañía…',NUEVA_CIA));
     s.value=S.ciaId;
   }
-  // buscador de planes dentro de la compañía: "M" lleva a Plan M, "15" a Auto Max 15
+  // buscador de planes: "M" lleva a Plan M, "15" a Auto Max 15. Primero busca en la compañía elegida y, si no hay nada, en las demás
   const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
   const sinPlan=s=>norm(s).replace(/^plan /,'');
-  function buscarPlanes(q){
-    q=sinPlan(q); const ps=planesDe(S.ciaId);
+  function buscarPlanes(q,todas){
+    q=sinPlan(q); const ps=todas?S.cat.planes:planesDe(S.ciaId);
     if(!q) return ps.map(p=>({p,r:3}));
-    const rango=p=>{const n=sinPlan(p.nombre); return n===q?0:n.split(' ').includes(q)?0.5:n.startsWith(q)?1:n.split(' ').some(w=>w.startsWith(q))?2:norm(p.nombre).includes(q)?3:9;};
+    const rango=p=>{const n=sinPlan(p.nombre); const c=norm((S.cat.companias[p.cia]||{}).nombre);
+      return n===q?0:n.split(' ').includes(q)?0.5:n.startsWith(q)?1:n.split(' ').some(w=>w.startsWith(q))?2:norm(p.nombre).includes(q)?3:c.split(' ').some(w=>w.startsWith(q))?4:9;};
     return ps.map(p=>({p,r:rango(p)})).filter(x=>x.r<9).sort((a,b)=>a.r-b.r);
   }
   function llenarPlanes(){
@@ -44,12 +45,16 @@
     const lista=buscarPlanes($('buscarPlan').value).map(x=>x.p);
     lista.forEach(p=>s.add(new Option(p.nombre,p.id)));
     if(!S.planId) s.add(new Option('Plan nuevo (sin guardar)',NUEVO_PLAN));
-    else if(!lista.some(p=>p.id===S.planId)){ const o=new Option(lista.length?'— Elegí un plan —':'Ningún plan coincide',''); o.disabled=true; s.add(o,0); }
+    else if(!lista.some(p=>p.id===S.planId)){
+      const otras=lista.length?[]:buscarPlanes($('buscarPlan').value,true);
+      const o=new Option(lista.length?'— Elegí un plan —':otras.length?'Está en otra compañía: Enter para ir a '+otras[0].p.nombre:'Ningún plan coincide',''); o.disabled=true; s.add(o,0);
+    }
     s.value=S.planId&&lista.some(p=>p.id===S.planId)?S.planId:S.planId?'':NUEVO_PLAN;
   }
   async function irAlPlan(forzar){
     const q=$('buscarPlan').value; llenarPlanes(); if(!sinPlan(q)) return;
-    const l=buscarPlanes(q), top=l[0];
+    let l=buscarPlanes(q); if(!l.length) l=buscarPlanes(q,true);
+    const top=l[0];
     if(!top||top.p.id===S.planId) return;
     if(forzar||l.length===1||top.r<1&&!(l[1]&&l[1].r===top.r)){ if(await confirmarDescarte()) cargarPlan(top.p.id); }
   }
@@ -107,9 +112,15 @@
   async function dibujarPrevia(){
     const t=++turno; const tmp=document.createElement('div'); tmp.style.cssText='position:fixed;left:-20000px;top:0;width:1080px;height:1350px';
     document.body.appendChild(tmp);
-    await MPCard.render(tmp,normalizar(S.borrador),cia(),{cliente:cliente(),base:MP.base});
-    if(t===turno){ $('escala').replaceChildren(...tmp.childNodes); }
+    const r=await MPCard.render(tmp,normalizar(S.borrador),cia(),{cliente:cliente(),base:MP.base});
+    if(t===turno){ $('escala').replaceChildren(...tmp.childNodes); avisoTamano(r); }
     tmp.remove();
+  }
+  function avisoTamano(r){
+    const m=[];
+    if(!r.ok||r.chica) m.push('Esta card tiene mucho texto y la letra queda chica: conviene acortar coberturas o descripciones.');
+    if(r.sinDestacados) m.push('Para que entre todo se ocultaron los destacados.');
+    $('avisoCard').textContent=m.join(' '); $('avisoCard').hidden=!m.length;
   }
   function actualizarEstado(){
     const nuevo=!S.planId, sc=sucio();
@@ -229,8 +240,58 @@
   });
   let setLogo=()=>{};
 
+  // ---------- copia y versiones anteriores del catálogo
+  function aplicarCatalogo(cat){
+    S.cat=cat; if(!S.cat.companias[S.ciaId]) S.ciaId=Object.keys(S.cat.companias)[0];
+    llenarCias(); llenarCategorias(); $('buscarPlan').value='';
+    const p=S.cat.planes.find(x=>x.id===S.planId)||planesDe(S.ciaId)[0];
+    if(p) cargarPlan(p.id); else nuevoPlan();
+  }
+  async function descargarCopia(){
+    try{
+      const r=await fetch(MP.base+'api.php',{cache:'no-store'}); const d=await r.json();
+      if(!r.ok||!Array.isArray(d.planes)) throw new Error();
+      MP.descargar(new Blob([JSON.stringify(d,null,1)],{type:'application/json'}),'catalogo-planes-'+new Date().toISOString().slice(0,10)+'.json');
+      MP.aviso('Copia del catálogo descargada.');
+    }catch(e){ MP.aviso('No se pudo descargar la copia.'); }
+  }
+  const fecha=f=>new Date(f).toLocaleString('es-AR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  async function versiones(){
+    if(!(await confirmarDescarte())) return;
+    const r=await conClave({accion:'listar_respaldos'}); if(!r) return;
+    const filas=r.respaldos.map(x=>`<div class="vfila"><div><b>${fecha(x.fecha)}</b><span>${x.planes} planes · ${x.companias} compañías</span></div><button class="btn chico" type="button" data-restaurar="${MPCard.esc(x.archivo)}">Restaurar</button></div>`).join('')
+      ||'<div class="ayuda">Todavía no hay versiones anteriores: se guarda una cada vez que alguien cambia el catálogo.</div>';
+    await MP.ventana({titulo:'Versiones anteriores del catálogo',
+      texto:'Cada vez que alguien guarda un cambio queda una copia de cómo estaba antes (las últimas 40). Restaurar no borra nada: la versión actual también queda guardada.',
+      html:`<div class="vlista">${filas}</div><label for="subirCopia">O subí una copia descargada (.json)</label><input id="subirCopia" type="file" class="campo" accept="application/json,.json">`,
+      botones:[{id:'no',txt:'Cerrar'}]});
+  }
+  const cerrarVentanaDe=el=>{ const b=el.closest('.velo')&&el.closest('.velo').querySelector('.pie button'); if(b) b.click(); };
+  document.addEventListener('click',async e=>{
+    const b=e.target.closest('[data-restaurar]'); if(!b) return;
+    const ok=await MP.ventana({titulo:'¿Restaurar esta versión?',texto:'El catálogo vuelve a como estaba en esa fecha, para todo el equipo. La versión actual queda guardada por si hay que volver.',
+      botones:[{id:'no',txt:'Cancelar'},{id:'si',txt:'Restaurar',cls:'pri'}]});
+    if(ok!=='si') return;
+    const r=await conClave({accion:'restaurar',archivo:b.dataset.restaurar}); if(!r) return;
+    cerrarVentanaDe(b); aplicarCatalogo(r.catalogo); MP.aviso('Catálogo restaurado.');
+  });
+  document.addEventListener('change',async e=>{
+    if(e.target.id!=='subirCopia'||!e.target.files[0]) return;
+    const inp=e.target; let cat;
+    try{ cat=JSON.parse(await inp.files[0].text()); if(!cat||!Array.isArray(cat.planes)||!cat.companias) throw new Error(); }
+    catch(err){ inp.value=''; MP.aviso('Ese archivo no es una copia del catálogo.'); return; }
+    const ok=await MP.ventana({titulo:'¿Reemplazar el catálogo por esta copia?',texto:`La copia tiene ${cat.planes.length} planes de ${Object.keys(cat.companias).length} compañías. El catálogo actual queda guardado en las versiones anteriores.`,
+      botones:[{id:'no',txt:'Cancelar'},{id:'si',txt:'Reemplazar',cls:'pri'}]});
+    if(ok!=='si'){ inp.value=''; return; }
+    const r=await conClave({accion:'importar',catalogo:cat}); if(!r){ inp.value=''; return; }
+    cerrarVentanaDe(inp); aplicarCatalogo(r.catalogo); MP.aviso('Catálogo reemplazado por la copia.');
+  });
+
   // ---------- enviar
-  const linkActual=()=>MP.armarLink(normalizar(S.borrador),{guardado:!!S.planId&&!sucio(),cliente:cliente()});
+  const linkActual=()=>{
+    const guardado=!!S.planId&&!sucio(), orig=guardado&&S.cat.planes.find(p=>p.id===S.planId);
+    return MP.armarLink(normalizar(S.borrador),{guardado,cliente:cliente(),version:orig&&orig.v});
+  };
   async function copiar(){
     const l=linkActual();
     try{ await navigator.clipboard.writeText(l); MP.aviso('Link copiado.'); }
@@ -267,6 +328,8 @@
     llenarCias(); llenarCategorias();
     const prim=planesDe(S.ciaId)[0]; if(prim) cargarPlan(prim.id); else nuevoPlan();
     $('cargando').remove(); $('app').hidden=false;
+    $('btnCopia').hidden=!api; $('btnVersiones').hidden=!api;
+    MP.precargarLibs();
     if($('btnCompartir')&&MP.puedeCompartirArchivos()) $('btnCompartir').hidden=false;
     ajustar(); new ResizeObserver(ajustar).observe(document.querySelector('.prev')); addEventListener('resize',ajustar);
   }
@@ -314,6 +377,7 @@
   $('btnAgregar').onclick=()=>{ S.borrador.items.push(['','']); dibujarCoberturas(); cambio(); const ins=$('coberturas').querySelectorAll('.cob input[data-k="0"]'); ins[ins.length-1].focus(); };
   $('cliente').addEventListener('input',cambio);
   $('btnGuardar').onclick=guardar; $('btnBorrar').onclick=borrar; $('btnDescartar').onclick=descartar;
+  $('btnCopia').onclick=descargarCopia; $('btnVersiones').onclick=versiones;
   $('btnCopiar').onclick=copiar; $('btnWa').onclick=whatsapp; $('btnPdf').onclick=pdf; $('btnCompartir').onclick=compartirPDF;
   addEventListener('beforeunload',e=>{ if(S.borrador&&S.planId&&sucio()){e.preventDefault();e.returnValue='';} });
   iniciar().catch(e=>{console.error(e);$('cargando').textContent='No se pudo cargar el catálogo. Recargá la página.';});

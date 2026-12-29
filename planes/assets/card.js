@@ -50,7 +50,8 @@
       s=dos?1.0:1.3; set(s); while(!fits()&&s>minS){s-=0.02;set(s);} if(fits())break;
     }
     while(!fits()&&s>0.55){s-=0.02;set(s);}
-    return {ok:fits(),escala:+s.toFixed(2),dosColumnas:dos};
+    // chica: la lista quedó más chica que lo normal; sinDestacados: se ocultaron los destacados para que entre
+    return {ok:fits(),escala:+s.toFixed(2),dosColumnas:dos,chica:s<minS-0.001,sinDestacados:chips.children.length>0&&chips.style.display==='none'};
   }
   window.MPCard={render,esc};
 })();

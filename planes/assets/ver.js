@@ -14,9 +14,15 @@
     if(l.error) return sinPlan('No pudimos abrir este plan',l.error+' Pedile a tu ejecutivo que te lo vuelva a enviar.');
     if(!l.id&&!l.plan) return sinPlan('No hay ningún plan en este link','Pedile a tu ejecutivo de MP Consultora Automotriz que te envíe el link de tu plan.');
     const {cat}=await MP.cargarCatalogo();
-    plan=l.plan||cat.planes.find(p=>p.id===l.id);
+    plan=l.plan; let ciaGuardada=null;
+    if(!plan){
+      const actual=cat.planes.find(p=>p.id===l.id);
+      // el link apunta a la versión que se envió: si el plan cambió o se borró, se busca esa versión
+      if(l.v&&(!actual||actual.v!==l.v)){ const d=await MP.planEnviado(l.id,l.v); if(d){ plan=d.plan; ciaGuardada=d.cia; } }
+      plan=plan||actual;
+    }
     if(!plan) return sinPlan('Este plan ya no está disponible','Pedile a tu ejecutivo de MP Consultora Automotriz que te envíe la versión actualizada.');
-    cia=cat.companias[plan.cia]||{nombre:''};
+    cia=cat.companias[plan.cia]||ciaGuardada||{nombre:''};
     document.title=`${plan.nombre} · ${cia.nombre} | MP Consultora Automotriz`;
     if(cliente) $('sub').textContent='Propuesta para '+cliente;
     // se dibuja fuera de pantalla (visible) para poder medir y ajustar el texto
@@ -26,6 +32,7 @@
     $('cargando').remove(); $('marco').hidden=false; $('acciones').hidden=false;
     if(MP.puedeCompartirArchivos()){ $('btnCompartir').hidden=false; $('acciones').classList.add('dos'); }
     ajustar(); addEventListener('resize',ajustar);
+    MP.precargarLibs();
   }
   $('btnPdf').onclick=()=>conBoton($('btnPdf'),async()=>{ const r=await generar(); MP.descargar(r.blob,r.nombre); });
   $('btnCompartir').onclick=()=>conBoton($('btnCompartir'),async()=>{
