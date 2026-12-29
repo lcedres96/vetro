@@ -130,9 +130,9 @@
     e.innerHTML=nuevo?'<b>Plan nuevo</b>Todavía no está en el catálogo':sc?'<b>Cambios sin guardar</b>Guardalos para que los vea todo el equipo':'<b>Sin cambios</b>Plan guardado en el catálogo';
     $('btnGuardar').disabled=!S.api||!sc; $('btnDescartar').disabled=!sc||nuevo&&!S.planIdPrevio; $('btnBorrar').disabled=!S.api||nuevo;
     const n=$('notaLink'); n.className='nota';
-    if(!S.api){n.textContent='Catálogo compartido sin conexión: podés armar y enviar cards, pero no guardar cambios.';n.classList.add('aviso');}
-    else if(sc){n.textContent=nuevo?'El link y el PDF muestran este plan aunque todavía no esté guardado.':'El link y el PDF muestran tu versión con cambios.';n.classList.add('aviso');}
-    else n.textContent='El cliente abre la card en el link y la puede descargar en PDF.';
+    if(!S.api){n.textContent='Catálogo compartido sin conexión: podés armar y descargar cards, pero no guardar cambios.';n.classList.add('aviso');}
+    else if(sc){n.textContent=nuevo?'El PDF muestra este plan aunque todavía no esté guardado.':'El PDF muestra tu versión con cambios.';n.classList.add('aviso');}
+    else n.textContent='Descargá el PDF o compartilo directo desde el celular.';
   }
   function ajustar(){
     const prev=document.querySelector('.prev'); const w=prev.clientWidth-38;
@@ -289,21 +289,7 @@
     cerrarVentanaDe(inp); aplicarCatalogo(r.catalogo); MP.aviso('Catálogo reemplazado por la copia.');
   });
 
-  // ---------- enviar
-  const linkActual=()=>{
-    const guardado=!!S.planId&&!sucio(), orig=guardado&&S.cat.planes.find(p=>p.id===S.planId);
-    return MP.armarLink(normalizar(S.borrador),{guardado,cliente:cliente(),version:orig&&orig.v,precio:precio()});
-  };
-  async function copiar(){
-    const l=linkActual();
-    try{ await navigator.clipboard.writeText(l); MP.aviso('Link copiado.'); }
-    catch(e){ await MP.ventana({titulo:'Link de la card',html:`<textarea class="campo" rows="4" readonly>${MPCard.esc(l)}</textarea>`,botones:[{id:'ok',txt:'Listo',cls:'pri'}]}); }
-  }
-  function whatsapp(){
-    const p=normalizar(S.borrador), c=cliente().split(/\s+/)[0];
-    const txt=`¡Hola${c?' '+c:''}! Te comparto el detalle del ${p.nombre||'plan'} de ${cia().nombre}: ${linkActual()}`;
-    window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank','noopener');
-  }
+  // ---------- PDF
   async function generarPDF(){
     const p=normalizar(S.borrador), clave=firma(p)+'|'+cliente()+'|'+firmaPrecio(precio());
     if(S.pdf&&S.pdf.clave===clave) return S.pdf;
@@ -360,18 +346,6 @@
     $('precio').value=''; cambio();
     MP.aviso(`${p.nombre} agregado (${prop.length} ${prop.length===1?'plan':'planes'}). Elegí otro y agregalo.`);
   }
-  const linkProp=()=>MP.armarLinkVarios(prop,cliente());
-  async function copiarProp(){
-    const l=linkProp();
-    try{ await navigator.clipboard.writeText(l); MP.aviso('Link de la propuesta copiado.'); }
-    catch(e){ await MP.ventana({titulo:'Link de la propuesta',html:`<textarea class="campo" rows="4" readonly>${MPCard.esc(l)}</textarea>`,botones:[{id:'ok',txt:'Listo',cls:'pri'}]}); }
-  }
-  function whatsappProp(){
-    const c=cliente().split(/\s+/)[0];
-    const nombres=prop.map(x=>x.plan.nombre+' ('+((S.cat.companias[x.plan.cia]||{}).nombre||'')+')');
-    const txt=`¡Hola${c?' '+c:''}! Te comparto ${prop.length===1?'el plan':'los planes'} que te propongo: ${nombres.join(', ')}. Los podés ver acá: ${linkProp()}`;
-    window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank','noopener');
-  }
   async function generarPDFProp(){
     const clave=JSON.stringify(prop)+'|'+cliente();
     if(propPdf&&propPdf.clave===clave) return propPdf;
@@ -398,7 +372,7 @@
     $('cargando').remove(); $('app').hidden=false;
     $('btnCopia').hidden=!api; $('btnVersiones').hidden=!api;
     MP.precargarLibs();
-    if($('btnCompartir')&&MP.puedeCompartirArchivos()) $('btnCompartir').hidden=false;
+    if($('btnCompartir')&&MP.puedeCompartirArchivos()){ $('btnCompartir').hidden=false; $('accPlan').classList.remove('uno'); $('accProp').classList.remove('uno'); }
     dibujarProp();
     ajustar(); new ResizeObserver(ajustar).observe(document.querySelector('.prev')); addEventListener('resize',ajustar);
   }
@@ -449,10 +423,10 @@
   $('precio').addEventListener('blur',()=>{ const m=MP.fmtPrecio($('precio').value); if(m!==$('precio').value.trim()) $('precio').value=m; });
   $('btnAgregarProp').onclick=agregarProp;
   $('btnVaciarProp').onclick=()=>{ prop=[]; guardarProp(); };
-  $('btnPropCopiar').onclick=copiarProp; $('btnPropWa').onclick=whatsappProp; $('btnPropPdf').onclick=pdfProp; $('btnPropCompartir').onclick=compartirProp;
+  $('btnPropPdf').onclick=pdfProp; $('btnPropCompartir').onclick=compartirProp;
   $('btnGuardar').onclick=guardar; $('btnBorrar').onclick=borrar; $('btnDescartar').onclick=descartar;
   $('btnCopia').onclick=descargarCopia; $('btnVersiones').onclick=versiones;
-  $('btnCopiar').onclick=copiar; $('btnWa').onclick=whatsapp; $('btnPdf').onclick=pdf; $('btnCompartir').onclick=compartirPDF;
+  $('btnPdf').onclick=pdf; $('btnCompartir').onclick=compartirPDF;
   addEventListener('beforeunload',e=>{ if(S.borrador&&S.planId&&sucio()){e.preventDefault();e.returnValue='';} });
   iniciar().catch(e=>{console.error(e);$('cargando').textContent='No se pudo cargar el catálogo. Recargá la página.';});
 })();
